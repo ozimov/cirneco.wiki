@@ -78,7 +78,9 @@ assertThat("Expected list to be the same instance of arrayList",
 
 ***
 ### Size matchers
-Hamcrest provides a matchers to check the size of a [`Collection`](https://docs.oracle.com/javase/7/docs/api/java/util/Collection.html) (i.e. see [`hasSize()`](http://hamcrest.org/JavaHamcrest/javadoc/1.3/org/hamcrest/collection/IsCollectionWithSize.html#hasSize%28int%29)). Cirneco provides new matchers aimed by the same spirit but more general. In fact, the new matchers are designed to work with [`Iterable`](https://docs.oracle.com/javase/7/docs/api/java/lang/Iterable.html). So, you can still use `hasSize()` has with Hamcrest, e.g.
+Hamcrest provides a matchers to check the size of a [`Collection`](https://docs.oracle.com/javase/7/docs/api/java/util/Collection.html) (i.e. see [`hasSize()`](http://hamcrest.org/JavaHamcrest/javadoc/1.3/org/hamcrest/collection/IsCollectionWithSize.html#hasSize%28int%29)) and of an [`Iterable`](https://docs.oracle.com/javase/7/docs/api/java/lang/Iterable.html) (see [`iterableWithSize()`](http://hamcrest.org/JavaHamcrest/javadoc/1.3/org/hamcrest/collection/IsIterableWithSize.html#iterableWithSize%28int%29)), but the latter doesn't take any benefit from the type of `Iterable` (i.e., if it is a `Collection` you can still use method `size()`). Cirneco provides new matchers aimed by the same spirit but more general and effective. In fact, the new matchers are designed to work with `Iterable` and to take benefit of the actual implementation. 
+
+So, you can use `hasSize()`, but also for an `Iterable`, e.g.
 
 ```java
 //Arrange
