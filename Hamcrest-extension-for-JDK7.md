@@ -66,13 +66,15 @@ MyEntity persistedEntity = DAO.findById(1); //retrieve a MyEntity by id from the
 MyEntity nonPersistedEntity = methodThatCreateAnEntityWithoutId();
 
 //Assert
-assertThat("Expected the returned optional not to be empty", 
+assertThat("Expected the two instances to be equivalent", 
   nonPersistedEntity, is(equivalentTo(pesistedEntity, entityEquivalence));
 ```
 
 ***
 ### Same instance matcher
-The Hamcrest library already provides a couple of matchers to verify that two objects are the same, i.e. `sameInstance()` and `theInstance()` (they are equivalent). Unfortunately both require the instances to be of the same type. This will prevent the possibility to compare to instances that are fr
+The Hamcrest library already provides a couple of matchers to verify that two objects are the same, i.e. `sameInstance()` and `theInstance()` (they are equivalent). Unfortunately both require the instances to be of the same type. This will prevent the possibility to compare the same instance when downcasted to a parent class or interface. Thus, Cirneco provides a new matcher, `sameInstance()`, to recover from this situation.
+
+Here follows an example.
 
 ```java
 //Arrange
@@ -80,11 +82,9 @@ ArrayList<Object> arrayList = new ArrayList<>();
 List<Object> list = arrayList; //Same object as arrayList
 
 //Assert
-assertThat("Expected the returned optional not to be empty", 
-  list, is(sameInstance(list));
+assertThat("Expected list to be the same instance of arrayList", 
+  list, is(sameInstance(arrayList));
 ```
-
-
 
 ## Base Date
 
