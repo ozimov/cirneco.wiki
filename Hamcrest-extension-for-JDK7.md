@@ -77,6 +77,9 @@ assertThat("Expected list to be the same instance of arrayList",
 ## Iterable
 
 ***
+### Size matchers
+Hamcrest provides a matchers to check the size of a [`Collection`](https://docs.oracle.com/javase/7/docs/api/java/util/Collection.html) (i.e. see [`hasSize()`](http://hamcrest.org/JavaHamcrest/javadoc/1.3/org/hamcrest/collection/IsCollectionWithSize.html#hasSize%28int%29)). Cirneco provides new matchers aimed by the same spirit but more general. In fact, the new matchers are designed to work with [`Iterable`](https://docs.oracle.com/javase/7/docs/api/java/lang/Iterable.html).
+
 ### Sortable matchers
 Cirneco introduces new matchers to ascertain that a given [`Iterable`](https://docs.oracle.com/javase/7/docs/api/java/lang/Iterable.html) is sorted (or sorted in reverse order). It can be used on an `Iterable` of objects that implements [`Comparable`](https://docs.oracle.com/javase/7/docs/api/java/lang/Comparable.html) or on `Iterable` of whatsoever objects by verifying that it is sorted using a [`Comparator`](http://docs.oracle.com/javase/7/docs/api/java/util/Comparator.html).
 
