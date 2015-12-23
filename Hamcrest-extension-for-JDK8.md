@@ -1,5 +1,6 @@
 #Introducing the extension
-This page describes the [Hamcrest](https://github.com/hamcrest/JavaHamcrest) for JDK8.
+This page describes the [Hamcrest](https://github.com/hamcrest/JavaHamcrest) for JDK8. 
+As stated in the home, we remark that the extension for JDK8 embeds all the extensions provided for JDK7. Please, refer to  the [Hamcrest Extension for JDK7](https://github.com/cirneco/cirneco/wiki/Hamcrest-extension-for-JDK7) wiki page for details on the embedded matchers.
 
 ### JDK8
 #### How to start
