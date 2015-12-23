@@ -27,7 +27,7 @@ The library provides matchers divided into the following categories
 * Number
 
 ## Base Matchers
-###Guava Optional's mather
+###Guava Optional matcher
 The Guava users may take benefit of the `emptyGuavaOptional()` matcher. Every time that a method returns an [`com.google.common.base.Optional`](http://docs.guava-libraries.googlecode.com/git/javadoc/com/google/common/base/Optional.html), it is convenient to check that the returned `Optional` is or is not empty as follows:
 
 ```java
