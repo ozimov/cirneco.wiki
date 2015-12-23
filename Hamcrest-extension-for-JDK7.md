@@ -78,7 +78,27 @@ assertThat("Expected list to be the same instance of arrayList",
 
 ***
 ### Size matchers
-Hamcrest provides a matchers to check the size of a [`Collection`](https://docs.oracle.com/javase/7/docs/api/java/util/Collection.html) (i.e. see [`hasSize()`](http://hamcrest.org/JavaHamcrest/javadoc/1.3/org/hamcrest/collection/IsCollectionWithSize.html#hasSize%28int%29)). Cirneco provides new matchers aimed by the same spirit but more general. In fact, the new matchers are designed to work with [`Iterable`](https://docs.oracle.com/javase/7/docs/api/java/lang/Iterable.html).
+Hamcrest provides a matchers to check the size of a [`Collection`](https://docs.oracle.com/javase/7/docs/api/java/util/Collection.html) (i.e. see [`hasSize()`](http://hamcrest.org/JavaHamcrest/javadoc/1.3/org/hamcrest/collection/IsCollectionWithSize.html#hasSize%28int%29)). Cirneco provides new matchers aimed by the same spirit but more general. In fact, the new matchers are designed to work with [`Iterable`](https://docs.oracle.com/javase/7/docs/api/java/lang/Iterable.html). So, you can still use `hasSize()` has with Hamcrest, e.g.
+
+```java
+//Arrange
+Iterable<Integer> list = new ArrayList<>(); 
+list.add(1);
+
+//Assert
+assertThat("Expected list with size 1", list, hasSize(1));
+```
+
+but if you are *lazy* you can use `hasSizeOne()`, `hasSizeTwo()`, ..., `hasSizeFive()`. Even if this seems not really useful or redundant, it is very convenient, for at least two reasons: *i)* it is more easy-to-read and *ii)* a good IDE (e.g. *IntelliJ*) can let you type the initials of the matcher to get it from a dropdown from the autocompletion widget (e.g typing "hso" the `hasSizeOne()` matcher will appear). So, the previoud example is equivalent to
+
+```java
+//Arrange
+Iterable<Integer> list = new ArrayList<>(); 
+list.add(1);
+
+//Assert
+assertThat("Expected list with size 1", list, hasSizeOne());
+```
 
 ### Sortable matchers
 Cirneco introduces new matchers to ascertain that a given [`Iterable`](https://docs.oracle.com/javase/7/docs/api/java/lang/Iterable.html) is sorted (or sorted in reverse order). It can be used on an `Iterable` of objects that implements [`Comparable`](https://docs.oracle.com/javase/7/docs/api/java/lang/Comparable.html) or on `Iterable` of whatsoever objects by verifying that it is sorted using a [`Comparator`](http://docs.oracle.com/javase/7/docs/api/java/util/Comparator.html).
