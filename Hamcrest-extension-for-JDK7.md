@@ -20,7 +20,7 @@ import static org.cirneco.assertions.hamcrest.CirnecoMatchersJ7.*;
 
 ## Matchers categories
 The library provides matchers divided into the following categories
-* [*Base*](https://github.com/cirneco/cirneco/wiki/Hamcrest-extension-for-JDK7#base) - Basic matchers for standard JDK7 classes and *Guava* base classes.
+* [*Base*](https://github.com/cirneco/cirneco/wiki/Hamcrest-extension-for-JDK7#base) - Basic matchers for standard JDK7 classes and [*Guava*](https://github.com/google/guava) base classes.
 * [*Date*](https://github.com/cirneco/cirneco/wiki/Hamcrest-extension-for-JDK7#date) - Matchers for [`Date`](http://docs.oracle.com/javase/7/docs/api/java/sql/Date.html).
 * [*Iterable*](https://github.com/cirneco/cirneco/wiki/Hamcrest-extension-for-JDK7#iterable) - Matchers for [`Iterable`](https://docs.oracle.com/javase/7/docs/api/java/lang/Iterable.html).
 * [*Map*](https://github.com/cirneco/cirneco/wiki/Hamcrest-extension-for-JDK7#map) - Matchers for [`Map`](https://docs.oracle.com/javase/7/docs/api/java/util/Map.html).
