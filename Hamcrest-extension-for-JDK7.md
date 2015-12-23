@@ -82,18 +82,18 @@ Hamcrest provides a matchers to check the size of a [`Collection`](https://docs.
 
 ```java
 //Arrange
-Iterable<Integer> list = new ArrayList<>(); 
+List<Integer> list = new ArrayList<>(); 
 list.add(1);
 
 //Assert
 assertThat("Expected list with size 1", list, hasSize(1));
 ```
 
-but if you are *lazy* you can use `hasSizeOne()`, `hasSizeTwo()`, ..., `hasSizeFive()`. Even if this seems not really useful or redundant, it is very convenient, for at least two reasons: *i)* it is more easy-to-read and *ii)* a good IDE (e.g. *IntelliJ*) can let you type the initials of the matcher to get it from a dropdown from the autocompletion widget (e.g typing "hso" the `hasSizeOne()` matcher will appear). So, the previoud example is equivalent to
+but if you are *lazy* you can use `hasSizeOne()`, `hasSizeTwo()`, ..., `hasSizeFive()`. Even if this seems not really useful or redundant, it is very convenient, for at least two reasons: *i)* it is more easy-to-read and *ii)* a good IDE (e.g. *IntelliJ*) can let you type the initials of the matcher to get it from a dropdown from the autocompletion widget (e.g typing "hso" the `hasSizeOne()` matcher will appear). So, the previous example is equivalent to the following code.
 
 ```java
 //Arrange
-Iterable<Integer> list = new ArrayList<>(); 
+List<Integer> list = new ArrayList<>(); 
 list.add(1);
 
 //Assert
