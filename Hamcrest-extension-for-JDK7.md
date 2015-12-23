@@ -1,4 +1,4 @@
-# Hamcrest extension for JDK7
+# Introducing the extension
 This page describes the Hamcrest extension for JDK7.
  
 ## How to start
