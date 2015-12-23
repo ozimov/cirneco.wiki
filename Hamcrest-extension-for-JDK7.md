@@ -77,5 +77,23 @@ assertThat("Expected list to be the same instance of arrayList",
 ## Base Iterable
 
 ## Base Map
+### Same keyset matcher
+Sometimes it is convenient to assert that two maps have the same key set. Thus, here comes the new matcher
+`hasSameKeySet()`. The following example shows a use case
+
+```java
+//Arrange
+Map<String, Integer> comparisonMap = new HashMap<>();
+map.put("A", 1);
+map.put("B", 2);
+
+//Act
+Map<String, Number> actualMap = methodReturningMap();
+
+//Assert
+assertThat("Expected actualMap to have the same keyset of comparisonMap", 
+  actualMap, hasSameKeySet(comparisonMap));
+```
+
 
 ## Base Number
