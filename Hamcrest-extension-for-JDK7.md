@@ -17,3 +17,79 @@ Then, in your unit test class we suggest to import all the new matchers as follo
 ```java
 import static org.cirneco.assertions.hamcrest.CirnecoMatchersJ7.*;
 ```
+
+## Matchers categories
+The library provides matchers divided into the following categories
+* Base
+* Date
+* Iterable
+* Map
+* Number
+
+## Base Matchers
+###Guava Optional's mather
+The Guava users may take benefit of the `emptyGuavaOptional()` matcher. Every time that a method returns an [`com.google.common.base.Optional`](http://docs.guava-libraries.googlecode.com/git/javadoc/com/google/common/base/Optional.html), it is convenient to check that the returned `Optional` is or is not empty as follows:
+
+```java
+//Act
+Optional optional = methodThatReturnsOptional();
+//Assert
+assertThat("Expected the returned optional not to be empty", 
+  optional, not(is(emptyGuavaOptional()));
+```
+***
+
+### Guava Optional matcher
+The Guava users may take benefit of the `emptyGuavaOptional()` matcher. Every time that a method returns an [`com.google.common.base.Optional`](http://docs.guava-libraries.googlecode.com/git/javadoc/com/google/common/base/Optional.html), it is convenient to check that the returned `Optional` is or is not empty as follows:
+
+```java
+//Act
+Optional optional = methodThatReturnsOptional();
+
+//Assert
+assertThat("Expected the returned optional not to be empty", 
+  optional, not(is(emptyGuavaOptional()));
+```
+***
+
+### Guava Equivalence matcher
+Another matchers based on an useful Guava feature is `equivalentTo()` matcher. Sometimes is convenient to compare objects based on a subset of the object properties. 
+
+E.g., suppose to have an entity from a DB and another that has the same fields except the id. Clearly, the `equals()` method from `Object` should return `false` comparing these two objects. However, you can use [`com.google.common.base.Equivalence`](http://docs.guava-libraries.googlecode.com/git/javadoc/com/google/common/base/Equivalence.html) to write down a custom equivalence checker that amends the id from the comparison. The following example shows this use case.
+
+```java
+//Arrange
+Equivalence<MyEntity> entityEquivalence; //Initialize an Equivalence
+MyEntity persistedEntity = DAO.findById(1); //retrieve a MyEntity by id from the DB
+
+//Act
+MyEntity nonPersistedEntity = methodThatCreateAnEntityWithoutId();
+
+//Assert
+assertThat("Expected the returned optional not to be empty", 
+  nonPersistedEntity, is(equivalentTo(pesistedEntity, entityEquivalence));
+```
+
+***
+### Same instance matcher
+The Hamcrest library already provides a couple of matchers to verify that two objects are the same, i.e. `sameInstance()` and `theInstance()` (they are equivalent). Unfortunately both require the instances to be of the same type. This will prevent the possibility to compare to instances that are fr
+
+```java
+//Arrange
+ArrayList<Object> arrayList = new ArrayList<>();
+List<Object> list = arrayList; //Same object as arrayList
+
+//Assert
+assertThat("Expected the returned optional not to be empty", 
+  list, is(sameInstance(list));
+```
+
+
+
+## Base Date
+
+## Base Iterable
+
+## Base Map
+
+## Base Number
