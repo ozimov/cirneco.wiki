@@ -76,10 +76,41 @@ assertThat("Expected list to be the same instance of arrayList",
 
 ## Iterable
 
+***
+### Sortable matchers
+Cirneco introduces new matchers to ascertain that a given [`Iterable`](https://docs.oracle.com/javase/7/docs/api/java/lang/Iterable.html) is sorted (or sorted in reverse order). It can be used on an `Iterable` of objects that implements [`Comparable`](https://docs.oracle.com/javase/7/docs/api/java/lang/Comparable.html) or on `Iterable` of whatsoever objects by verifying that it is sorted using a [`Comparator`](http://docs.oracle.com/javase/7/docs/api/java/util/Comparator.html).
+
+```java
+//Arrange
+List<Integer> list = new ArrayList<>(); //Integer implements Comparable
+list.add(1);
+list.add(2);
+list.add(3);
+
+//Assert
+assertThat("Expected list to be sorted by using the natural ordering of Integer", 
+  list, is(sorted()));
+```
+
+or with a Comparator
+
+```java
+//Arrange
+Comparator<MyObject> comparator; //Init somehow a comparator for class MyObject. 
+List<MyObject> list = new ArrayList<>(); //MyObject may not implement Comparable
+list.add(...);//Init the list
+
+//Assert
+assertThat("Expected list to be sorted by using a custom Comparator for class MyObject", 
+  list, is(sorted(comparator)));
+```
+
+The reversed sorting is asserted by the `sortedReversed()` version of the matcher.
+
 ## Map
 ### Same keyset matcher
-Sometimes it is convenient to assert that two maps have the same key set. Thus, here comes the new matcher
-`hasSameKeySet()`. The following example shows a use case
+Sometimes it is convenient to assert that two maps have the same keyset. Thus, here comes the new matcher
+`hasSameKeySet()`. The following example shows a possible use case.
 
 ```java
 //Arrange
