@@ -92,7 +92,7 @@ assertThat("Expected list to be sorted by using the natural ordering of Integer"
   list, is(sorted()));
 ```
 
-or with a Comparator
+Or with a `Comparator` you can do as follows.
 
 ```java
 //Arrange
