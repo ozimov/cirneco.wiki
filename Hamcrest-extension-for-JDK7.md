@@ -38,20 +38,6 @@ assertThat("Expected the returned optional not to be empty",
   optional, not(is(emptyGuavaOptional()));
 ```
 ***
-
-### Guava Optional matcher
-The Guava users may take benefit of the `emptyGuavaOptional()` matcher. Every time that a method returns an [`com.google.common.base.Optional`](http://docs.guava-libraries.googlecode.com/git/javadoc/com/google/common/base/Optional.html), it is convenient to check that the returned `Optional` is or is not empty as follows:
-
-```java
-//Act
-Optional optional = methodThatReturnsOptional();
-
-//Assert
-assertThat("Expected the returned optional not to be empty", 
-  optional, not(is(emptyGuavaOptional()));
-```
-***
-
 ### Guava Equivalence matcher
 Another matchers based on an useful Guava feature is `equivalentTo()` matcher. Sometimes is convenient to compare objects based on a subset of the object properties. 
 
