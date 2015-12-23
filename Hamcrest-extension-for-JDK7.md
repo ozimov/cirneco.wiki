@@ -20,11 +20,11 @@ import static org.cirneco.assertions.hamcrest.CirnecoMatchersJ7.*;
 
 ## Matchers categories
 The library provides matchers divided into the following categories
-* *Base* - Basic matchers for standard JDK7 classes and *Guava* base classes.
-* *Date* - Matchers for [`Date`](http://docs.oracle.com/javase/7/docs/api/java/sql/Date.html).
-* *Iterable* - Matchers for [`Iterable`](https://docs.oracle.com/javase/7/docs/api/java/lang/Iterable.html).
-* *Map* - Matchers for [`Map`](https://docs.oracle.com/javase/7/docs/api/java/util/Map.html).
-* *Number* - Matchers for [`Number`](http://docs.oracle.com/javase/7/docs/api/java/lang/Number.html) objects, i.e. integers and floating numbers.
+* [*Base*](https://github.com/cirneco/cirneco/wiki/Hamcrest-extension-for-JDK7#base) - Basic matchers for standard JDK7 classes and *Guava* base classes.
+* [*Date*](https://github.com/cirneco/cirneco/wiki/Hamcrest-extension-for-JDK7#date) - Matchers for [`Date`](http://docs.oracle.com/javase/7/docs/api/java/sql/Date.html).
+* [*Iterable*](https://github.com/cirneco/cirneco/wiki/Hamcrest-extension-for-JDK7#iterable) - Matchers for [`Iterable`](https://docs.oracle.com/javase/7/docs/api/java/lang/Iterable.html).
+* [*Map*](https://github.com/cirneco/cirneco/wiki/Hamcrest-extension-for-JDK7#map) - Matchers for [`Map`](https://docs.oracle.com/javase/7/docs/api/java/util/Map.html).
+* [*Number*](https://github.com/cirneco/cirneco/wiki/Hamcrest-extension-for-JDK7#number) - Matchers for [`Number`](http://docs.oracle.com/javase/7/docs/api/java/lang/Number.html) objects, i.e. integers and floating numbers.
 
 ## Base Matchers
 ###Guava Optional matcher
@@ -72,11 +72,11 @@ assertThat("Expected list to be the same instance of arrayList",
   list, is(sameInstance(arrayList));
 ```
 
-## Base Date
+## Date
 
-## Base Iterable
+## Iterable
 
-## Base Map
+## Map
 ### Same keyset matcher
 Sometimes it is convenient to assert that two maps have the same key set. Thus, here comes the new matcher
 `hasSameKeySet()`. The following example shows a use case
@@ -96,4 +96,4 @@ assertThat("Expected actualMap to have the same keyset of comparisonMap",
 ```
 
 
-## Base Number
+## Number
