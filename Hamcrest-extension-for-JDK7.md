@@ -169,5 +169,22 @@ assertThat("Expected actualMap to have the same keyset of comparisonMap",
   actualMap, hasSameKeySet(comparisonMap));
 ```
 
-
 ## Number
+The number specific matchers are not so many.
+
+### Infinity matcher
+To assert that a [`Number`](https://docs.oracle.com/javase/7/docs/api/java/lang/Number.html) is infinity you can use the new `infinity()` matcher. An example follows.
+
+```java
+//Act
+Double number = methodReturningADouble();
+
+//Assert
+assertThat("Expected a number equals to positive or negative infinity", number, infinity());
+```
+
+You can be more specific with the matchers `negativeInfinity()` and `positiveInfinity()`.
+
+***
+### Not a number matcher
+To assert that a [`Number`](https://docs.oracle.com/javase/7/docs/api/java/lang/Number.html) does not represent a numeric value you can use the `notANumber()` matcher. 
