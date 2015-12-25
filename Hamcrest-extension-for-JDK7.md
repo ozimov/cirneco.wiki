@@ -78,7 +78,10 @@ assertThat("Expected list to be the same instance of arrayList",
 
 ## Iterable
 
-***
+Cirneco provides some matchers for interface [`Iterable`](https://docs.oracle.com/javase/7/docs/api/java/lang/Iterable.html). Hamcrest very often differentiates between matchers for interface `Iterable` and [`Collection`](https://docs.oracle.com/javase/7/docs/api/java/util/Collection.html), while the latter extends the latter. Hence, we find more convenient to provide matchers for the former and eventually check if an instance of a `Collection` is given to get some benefit from methods specifically provided by this interface. 
+
+Moreover, some matchers that can be obtained using the base one are now provided ready to use (e.g. see `hasSizeOne()`).
+
 ### Empty matchers
 Here we provided the `empty()` matcher. It is nothing really new, since Hamcrest has `hasSize()`](hhttp://hamcrest.org/JavaHamcrest/javadoc/1.3/org/hamcrest/collection/IsEmptyIterable.html#emptyIterable()), but is more easy-to-read and internally calls `isEmpty()` on the given `Iterable` whenever it is an instance of a [`Collection`](https://docs.oracle.com/javase/7/docs/api/java/util/Collection.html).
 
