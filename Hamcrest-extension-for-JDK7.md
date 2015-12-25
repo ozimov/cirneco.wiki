@@ -29,7 +29,29 @@ The library provides matchers divided into the following categories
 * [*Number*](https://github.com/cirneco/cirneco/wiki/Hamcrest-extension-for-JDK7#number) - Matchers for [`Number`](http://docs.oracle.com/javase/7/docs/api/java/lang/Number.html) objects, i.e. integers and floating numbers.
 
 ## Base Matchers
-###Guava Optional matcher
+### Between matchers
+In Cirneco there is a category of general purpose matchers for asserting that an object is between another two objects. The category includes four matchers:
+*  `between()`;
+* `betweenInclusive()`;
+* `betweenLowerBoundInclusive()`;
+* `betweenUpperBoundInclusive()`.
+
+These matchers can be applied to numbers, dates and more in general to any other object that implements [`Comparable`](https://docs.oracle.com/javase/7/docs/api/java/lang/Comparable.html).
+
+An example follows.
+```java
+//Arrange
+Date yesterday = ...; //Init date with date of yesterday
+Date tomorrow = ...; //Init date with date of tomorrow
+//Act
+Date today = methodThatReturnsNow();
+//Assert
+assertThat("Expected the today to be between yesterday and tomorrow", 
+  today, between(yesterday, tomorrow));
+```
+
+***
+### Guava Optional matcher
 The Guava users may take benefit of the `emptyGuavaOptional()` matcher. Every time that a method returns an [`com.google.common.base.Optional`](http://docs.guava-libraries.googlecode.com/git/javadoc/com/google/common/base/Optional.html), it is convenient to check that the returned `Optional` is or is not empty as follows:
 
 ```java
@@ -172,7 +194,7 @@ assertThat("Expected actualMap to have the same keyset of comparisonMap",
 ## Number
 The number specific matchers are not so many.
 
-### Infinity matcher
+### Infinity matchers
 To assert that a [`Number`](https://docs.oracle.com/javase/7/docs/api/java/lang/Number.html) is infinity you can use the new `infinity()` matcher. An example follows.
 
 ```java
