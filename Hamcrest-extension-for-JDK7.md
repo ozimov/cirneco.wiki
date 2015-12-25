@@ -12,11 +12,13 @@ To start using the extension for JDK7, simply import the following dependency in
 </dependency>
 ```
 
-Then, in your unit test class we suggest to import all the new matchers as follows:
+Then, in your unit test class you should import all the new matchers as follows:
 
 ```java
 import static org.cirneco.assertions.hamcrest.CirnecoMatchersJ7.*;
 ```
+
+There may be a clash with the firm of such another statically imported method from another library, in this case proceed as by practice.
 
 ## Matchers categories
 The library provides matchers divided into the following categories
@@ -75,6 +77,19 @@ assertThat("Expected list to be the same instance of arrayList",
 ## Date
 
 ## Iterable
+
+***
+### Empty matchers
+Here we provided the `empty()` matcher. It is nothing really new, since Hamcrest has `hasSize()`](hhttp://hamcrest.org/JavaHamcrest/javadoc/1.3/org/hamcrest/collection/IsEmptyIterable.html#emptyIterable()), but is more easy-to-read and internally calls `isEmpty()` on the given `Iterable` whenever it is an instance of a [`Collection`](https://docs.oracle.com/javase/7/docs/api/java/util/Collection.html).
+
+The common use would be
+```java
+//Arrange
+List<Integer> list = new ArrayList<>(); 
+
+//Assert
+assertThat("Expected empty list", list, empty());
+```
 
 ***
 ### Size matchers
