@@ -15,24 +15,24 @@ To start using the extension for JDK7, simply import the following dependency in
 Then, in your unit test class you should import all the new matchers as follows:
 
 ```java
-import static org.cirneco.assertions.hamcrest.CirnecoMatchersJ7.*;
+import static it.ozimov.cirneco.assertions.hamcrest.CirnecoMatchersJ7.*;
 ```
 
 There may be a clash with the firm of such another statically imported method from another library, in this case proceed as by practice.
 
 ## Matchers categories
 The library provides matchers divided into the following categories
-* [*Base*](https://github.com/cirneco/cirneco/wiki/Hamcrest-extension-for-JDK7#base-matchers) - Basic matchers for standard JDK7 classes and [*Guava*](https://github.com/google/guava) base classes.
-* [*Date*](https://github.com/cirneco/cirneco/wiki/Hamcrest-extension-for-JDK7#date-matchers) - Matchers for [`Date`](http://docs.oracle.com/javase/7/docs/api/java/sql/Date.html).
-* [*Iterable*](https://github.com/cirneco/cirneco/wiki/Hamcrest-extension-for-JDK7#iterable-matchers) - Matchers for [`Iterable`](https://docs.oracle.com/javase/7/docs/api/java/lang/Iterable.html).
-* [*Map*](https://github.com/cirneco/cirneco/wiki/Hamcrest-extension-for-JDK7#map-matchers) - Matchers for [`Map`](https://docs.oracle.com/javase/7/docs/api/java/util/Map.html).
-* [*Number*](https://github.com/cirneco/cirneco/wiki/Hamcrest-extension-for-JDK7#number-matchers) - Matchers for [`Number`](http://docs.oracle.com/javase/7/docs/api/java/lang/Number.html) objects, i.e. integers and floating numbers.
-* [*Web*](https://github.com/cirneco/cirneco/wiki/Hamcrest-extension-for-JDK7#web-matchers) - Matchers for Web-oriented objects, i.e. emails.
+* [*Base*](https://github.com/ozimov/cirneco/wiki/Hamcrest-extension-for-JDK7#base-matchers) - Basic matchers for standard JDK7 classes and [*Guava*](https://github.com/google/guava) base classes.
+* [*Date*](https://github.com/ozimov/cirneco/wiki/Hamcrest-extension-for-JDK7#date-matchers) - Matchers for [`Date`](http://docs.oracle.com/javase/7/docs/api/java/sql/Date.html).
+* [*Iterable*](https://github.com/ozimov/cirneco/wiki/Hamcrest-extension-for-JDK7#iterable-matchers) - Matchers for [`Iterable`](https://docs.oracle.com/javase/7/docs/api/java/lang/Iterable.html).
+* [*Map*](https://github.com/ozimov/cirneco/wiki/Hamcrest-extension-for-JDK7#map-matchers) - Matchers for [`Map`](https://docs.oracle.com/javase/7/docs/api/java/util/Map.html).
+* [*Number*](https://github.com/ozimov/cirneco/wiki/Hamcrest-extension-for-JDK7#number-matchers) - Matchers for [`Number`](http://docs.oracle.com/javase/7/docs/api/java/lang/Number.html) objects, i.e. integers and floating numbers.
+* [*Web*](https://github.com/ozimov/cirneco/wiki/Hamcrest-extension-for-JDK7#web-matchers) - Matchers for Web-oriented objects, i.e. emails.
 
 ## Base Matchers
 ### Between matchers
 In Cirneco there is a category of general purpose matchers for asserting that an object is between another two objects. The category includes four matchers:
-*  `between()`;
+* `between()`;
 * `betweenInclusive()`;
 * `betweenLowerBoundInclusive()`;
 * `betweenUpperBoundInclusive()`.
