@@ -27,6 +27,7 @@ The library provides matchers divided into the following categories
 * [*Iterable*](https://github.com/cirneco/cirneco/wiki/Hamcrest-extension-for-JDK7#iterable) - Matchers for [`Iterable`](https://docs.oracle.com/javase/7/docs/api/java/lang/Iterable.html).
 * [*Map*](https://github.com/cirneco/cirneco/wiki/Hamcrest-extension-for-JDK7#map) - Matchers for [`Map`](https://docs.oracle.com/javase/7/docs/api/java/util/Map.html).
 * [*Number*](https://github.com/cirneco/cirneco/wiki/Hamcrest-extension-for-JDK7#number) - Matchers for [`Number`](http://docs.oracle.com/javase/7/docs/api/java/lang/Number.html) objects, i.e. integers and floating numbers.
+* [*Web*](https://github.com/cirneco/cirneco/wiki/Hamcrest-extension-for-JDK7#web) - Matchers for [`Web`]-oriented objects, i.e. emails.
 
 ## Base Matchers
 ### Between matchers
@@ -210,3 +211,8 @@ You can be more specific with the matchers `negativeInfinity()` and `positiveInf
 ***
 ### Not a number matcher
 To assert that a [`Number`](https://docs.oracle.com/javase/7/docs/api/java/lang/Number.html) does not represent a numeric value you can use the `notANumber()` matcher. 
+
+
+
+
+## Web Matchers
