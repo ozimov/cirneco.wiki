@@ -27,7 +27,7 @@ The library provides matchers divided into the following categories
 * [*Iterable*](https://github.com/cirneco/cirneco/wiki/Hamcrest-extension-for-JDK7#iterable-matchers) - Matchers for [`Iterable`](https://docs.oracle.com/javase/7/docs/api/java/lang/Iterable.html).
 * [*Map*](https://github.com/cirneco/cirneco/wiki/Hamcrest-extension-for-JDK7#map-matchers) - Matchers for [`Map`](https://docs.oracle.com/javase/7/docs/api/java/util/Map.html).
 * [*Number*](https://github.com/cirneco/cirneco/wiki/Hamcrest-extension-for-JDK7#number-matchers) - Matchers for [`Number`](http://docs.oracle.com/javase/7/docs/api/java/lang/Number.html) objects, i.e. integers and floating numbers.
-* [*Web*](https://github.com/cirneco/cirneco/wiki/Hamcrest-extension-for-JDK7#web-matchers) - Matchers for [`Web`]-oriented objects, i.e. emails.
+* [*Web*](https://github.com/cirneco/cirneco/wiki/Hamcrest-extension-for-JDK7#web-matchers) - Matchers for Web-oriented objects, i.e. emails.
 
 ## Base Matchers
 ### Between matchers
