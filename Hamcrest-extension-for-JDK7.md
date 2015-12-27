@@ -22,12 +22,12 @@ There may be a clash with the firm of such another statically imported method fr
 
 ## Matchers categories
 The library provides matchers divided into the following categories
-* [*Base*](https://github.com/cirneco/cirneco/wiki/Hamcrest-extension-for-JDK7#base) - Basic matchers for standard JDK7 classes and [*Guava*](https://github.com/google/guava) base classes.
-* [*Date*](https://github.com/cirneco/cirneco/wiki/Hamcrest-extension-for-JDK7#date) - Matchers for [`Date`](http://docs.oracle.com/javase/7/docs/api/java/sql/Date.html).
-* [*Iterable*](https://github.com/cirneco/cirneco/wiki/Hamcrest-extension-for-JDK7#iterable) - Matchers for [`Iterable`](https://docs.oracle.com/javase/7/docs/api/java/lang/Iterable.html).
-* [*Map*](https://github.com/cirneco/cirneco/wiki/Hamcrest-extension-for-JDK7#map) - Matchers for [`Map`](https://docs.oracle.com/javase/7/docs/api/java/util/Map.html).
-* [*Number*](https://github.com/cirneco/cirneco/wiki/Hamcrest-extension-for-JDK7#number) - Matchers for [`Number`](http://docs.oracle.com/javase/7/docs/api/java/lang/Number.html) objects, i.e. integers and floating numbers.
-* [*Web*](https://github.com/cirneco/cirneco/wiki/Hamcrest-extension-for-JDK7#web) - Matchers for [`Web`]-oriented objects, i.e. emails.
+* [*Base*](https://github.com/cirneco/cirneco/wiki/Hamcrest-extension-for-JDK7#base-matchers) - Basic matchers for standard JDK7 classes and [*Guava*](https://github.com/google/guava) base classes.
+* [*Date*](https://github.com/cirneco/cirneco/wiki/Hamcrest-extension-for-JDK7#date-matchers) - Matchers for [`Date`](http://docs.oracle.com/javase/7/docs/api/java/sql/Date.html).
+* [*Iterable*](https://github.com/cirneco/cirneco/wiki/Hamcrest-extension-for-JDK7#iterable-matchers) - Matchers for [`Iterable`](https://docs.oracle.com/javase/7/docs/api/java/lang/Iterable.html).
+* [*Map*](https://github.com/cirneco/cirneco/wiki/Hamcrest-extension-for-JDK7#map-matchers) - Matchers for [`Map`](https://docs.oracle.com/javase/7/docs/api/java/util/Map.html).
+* [*Number*](https://github.com/cirneco/cirneco/wiki/Hamcrest-extension-for-JDK7#number-matchers) - Matchers for [`Number`](http://docs.oracle.com/javase/7/docs/api/java/lang/Number.html) objects, i.e. integers and floating numbers.
+* [*Web*](https://github.com/cirneco/cirneco/wiki/Hamcrest-extension-for-JDK7#web-matchers) - Matchers for [`Web`]-oriented objects, i.e. emails.
 
 ## Base Matchers
 ### Between matchers
@@ -97,9 +97,21 @@ assertThat("Expected list to be the same instance of arrayList",
   list, is(sameInstance(arrayList));
 ```
 
-## Date
 
-## Iterable
+
+
+
+
+
+
+
+
+## Date Matchers
+
+
+
+
+## Iterable Matchers
 
 Cirneco provides some matchers for interface [`Iterable`](https://docs.oracle.com/javase/7/docs/api/java/lang/Iterable.html). Hamcrest very often differentiates between matchers for interface `Iterable` and [`Collection`](https://docs.oracle.com/javase/7/docs/api/java/util/Collection.html), while the latter extends the latter. Hence, we find more convenient to provide matchers for the former and eventually check if an instance of a `Collection` is given to get some benefit from methods specifically provided by this interface. 
 
@@ -173,7 +185,11 @@ assertThat("Expected list to be sorted by using a custom Comparator for class My
 
 The reversed sorting is asserted by the `sortedReversed()` version of the matcher.
 
-## Map
+
+
+
+
+## Map Matchers
 ### Same keyset matcher
 Sometimes it is convenient to assert that two maps have the same keyset. Thus, here comes the new matcher
 `hasSameKeySet()`. The following example shows a possible use case.
@@ -192,7 +208,16 @@ assertThat("Expected actualMap to have the same keyset of comparisonMap",
   actualMap, hasSameKeySet(comparisonMap));
 ```
 
-## Number
+
+
+
+
+
+
+
+
+
+## Number Matchers
 The number specific matchers are not so many.
 
 ### Infinity matchers
