@@ -5,8 +5,8 @@ This page describes the Hamcrest extension for JDK7.
 To start using the extension for JDK7, simply import the following dependency in your `pom.xml`.
 ```xml
 <dependency>
-  <artifactId>org.cirneco</artifactId>
-  <artifactId>hamcrest-extensions-jdk7</artifactId>
+  <artifactId>it.ozimov</artifactId>
+  <artifactId>cirneco-hamcrest-jdk7</artifactId>
   <version>LATEST</version>
   <scope>test</scope>
 </dependency>
