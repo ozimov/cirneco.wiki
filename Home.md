@@ -6,4 +6,4 @@ Since version *0.1*, Cirneco has an extension for [Hamcrest](https://github.com/
 
 The Hamcrest extension relies on [Guava](https://github.com/google/guava) and (barely) on Joda Time.
 
-See the page [Hamcrest Extension for JDK7](https://github.com/cirneco/cirneco/wiki/Hamcrest-extension-for-JDK7) and [Hamcrest Extension for JDK8](https://github.com/cirneco/cirneco/wiki/Hamcrest-extension-for-JDK8) for details on the how to use the extensions in your project.
+See the page [Hamcrest Extension for JDK7](https://github.com/ozimov/cirneco/wiki/Hamcrest-extension-for-JDK7) and [Hamcrest Extension for JDK8](https://github.com/ozimov/cirneco/wiki/Hamcrest-extension-for-JDK8) for details on the how to use the extensions in your project.
