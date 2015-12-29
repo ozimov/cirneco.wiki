@@ -78,7 +78,7 @@ MyEntity nonPersistedEntity = methodThatCreateAnEntityWithoutId();
 
 //Assert
 assertThat("Expected the two instances to be equivalent", 
-  nonPersistedEntity, is(equivalentTo(pesistedEntity, entityEquivalence));
+  nonPersistedEntity, equivalentTo(pesistedEntity, entityEquivalence));
 ```
 
 ***
@@ -94,7 +94,7 @@ List<Object> list = arrayList; //Same object as arrayList
 
 //Assert
 assertThat("Expected list to be the same instance of arrayList", 
-  list, is(sameInstance(arrayList));
+  list, sameInstance(arrayList));
 ```
 
 
@@ -167,7 +167,7 @@ list.add(3);
 
 //Assert
 assertThat("Expected list to be sorted by using the natural ordering of Integer", 
-  list, is(sorted()));
+  list, sorted());
 ```
 
 Or with a `Comparator` you can do as follows.
@@ -180,7 +180,7 @@ list.add(...);//Init the list
 
 //Assert
 assertThat("Expected list to be sorted by using a custom Comparator for class MyObject", 
-  list, is(sorted(comparator)));
+  list, sorted(comparator));
 ```
 
 The reversed sorting is asserted by the `sortedReversed()` version of the matcher.
@@ -207,6 +207,26 @@ Map<String, Number> actualMap = methodReturningMap();
 assertThat("Expected actualMap to have the same keyset of comparisonMap", 
   actualMap, hasSameKeySet(comparisonMap));
 ```
+***
+
+### Multimap element with collection size matcher
+In a [`Multimap`](http://docs.guava-libraries.googlecode.com/git/javadoc/com/google/common/collect/Multimap.html), each key maps a `Collection` of objects. To assert that the size of the collection of a map key is a given value, the matcher 
+`elementCollectionWithSize()` is introduced. An examples follows
+
+```java
+//Arrange
+String key = "AKey";
+Collection<Integer> valuesForKey = ImmutableList.of(1, 100, 100_000);
+Multimap<String, Integer> multimap = ArrayListMultimap.create();
+
+//Act
+multimap.put("AKey", valuesForKey);
+
+//Assert
+assertThat(String.format("Expected a collection size for key \"%s\" equals to 3", key), 
+  multimap, elementCollectionWithSize(key, 3));
+```
+
 
 
 
