@@ -228,7 +228,7 @@ assertThat("Expected actualMap to have the same keyset of comparisonMap",
 ***
 ### Multimap element with collection size matcher
 In a [`Multimap`](http://docs.guava-libraries.googlecode.com/git/javadoc/com/google/common/collect/Multimap.html), each key maps a `Collection` of objects. To assert that the size of the collection of a map key is a given value, the matcher 
-`elementCollectionWithSize()` is introduced. An examples follows
+`keyWithSize()` is introduced. An examples follows
 
 ```java
 //Arrange
@@ -241,7 +241,7 @@ multimap.put("AKey", valuesForKey);
 
 //Assert
 assertThat(String.format("Expected a collection size for key \"%s\" equals to 3", key), 
-  multimap, elementCollectionWithSize(key, 3));
+  multimap, keyWithSize(key, 3));
 ```
 
 
