@@ -7,7 +7,7 @@ To start using the extension for JDK7, simply import the following dependency in
 <dependency>
   <artifactId>it.ozimov</artifactId>
   <artifactId>cirneco-hamcrest-jdk7</artifactId>
-  <version>LATEST</version>
+  <version>0.1</version>
   <scope>test</scope>
 </dependency>
 ```
