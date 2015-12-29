@@ -226,8 +226,38 @@ multimap.put("AKey", valuesForKey);
 assertThat(String.format("Expected a collection size for key \"%s\" equals to 3", key), 
   multimap, elementCollectionWithSize(key, 3));
 ```
+***
 
+### Multimap with key set matcher
+To assert that a [`Multimap`](http://docs.guava-libraries.googlecode.com/git/javadoc/com/google/common/collect/Multimap.html) has a given key set, the matcher 
+`hasSameKeySet()` can be used. It works with both another `Multimap` or with a [`Set`](https://docs.oracle.com/javase/7/docs/api/java/util/Set.html). E.g.
 
+```java
+//Arrange
+Set<String> expectedKeySet = ImmutableSet.of("A", "B", "C");
+
+//Act
+Multimap<String, Integer> multimap = methodReturningMultimap;
+
+//Assert
+assertThat("Expected a multimap with key set [\"A\", \"B\", \"C"\]", 
+  multimap, hasSameKeySet(expectedKeySet));
+```
+***
+
+### Multimap with key set with size matcher
+To deal with the size of the key set of a [`Multimap`](http://docs.guava-libraries.googlecode.com/git/javadoc/com/google/common/collect/Multimap.html), the matchers `emptyKeySet()` and `keySetWithSize()` are provided. An example follows.
+
+```java
+//Act
+Multimap<String, Integer> multimap = methodReturningMultimap;
+
+//Assert
+assertThat("Expected a multimap with non-empty key set", 
+  multimap, not(emptyKeySet()));
+assertThat("Expected a multimap with key set with size 1", 
+  multimap, keySetWithSize(1));
+```
 
 
 
