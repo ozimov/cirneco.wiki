@@ -29,6 +29,10 @@ The library provides matchers divided into the following categories
 * [*Number*](https://github.com/ozimov/cirneco/wiki/Hamcrest-extension-for-JDK7#number-matchers) - Matchers for [`Number`](http://docs.oracle.com/javase/7/docs/api/java/lang/Number.html) objects, i.e. integers and floating numbers.
 * [*Web*](https://github.com/ozimov/cirneco/wiki/Hamcrest-extension-for-JDK7#web-matchers) - Matchers for Web-oriented objects, i.e. emails.
 
+
+
+
+
 ## Base Matchers
 ### Between matchers
 In Cirneco there is a category of general purpose matchers for asserting that an object is between another two objects. The category includes four matchers:
@@ -51,6 +55,7 @@ assertThat("Expected the today to be between yesterday and tomorrow",
   today, between(yesterday, tomorrow));
 ```
 
+
 ***
 ### Guava Optional matcher
 The Guava users may take benefit of the `emptyGuavaOptional()` matcher. Every time that a method returns an [`com.google.common.base.Optional`](http://docs.guava-libraries.googlecode.com/git/javadoc/com/google/common/base/Optional.html), it is convenient to check that the returned `Optional` is or is not empty as follows:
@@ -62,6 +67,8 @@ Optional optional = methodThatReturnsOptional();
 assertThat("Expected the returned optional not to be empty", 
   optional, not(is(emptyGuavaOptional()));
 ```
+
+
 ***
 ### Guava Equivalence matcher
 Another matchers based on an useful Guava feature is `equivalentTo()` matcher. Sometimes is convenient to compare objects based on a subset of the object properties. 
@@ -81,6 +88,7 @@ assertThat("Expected the two instances to be equivalent",
   nonPersistedEntity, equivalentTo(pesistedEntity, entityEquivalence));
 ```
 
+
 ***
 ### Same instance matcher
 The Hamcrest library already provides a couple of matchers to verify that two objects are the same, i.e. `sameInstance()` and `theInstance()` (they are equivalent). Unfortunately both require the instances to be of the same type. This will prevent the possibility to compare the same instance when downcasted to a parent class or interface. Thus, Cirneco provides a new matcher, `sameInstance()`, to recover from this situation.
@@ -99,13 +107,6 @@ assertThat("Expected list to be the same instance of arrayList",
 
 
 
-
-
-
-
-
-
-
 ## Date Matchers
 
 
@@ -116,6 +117,7 @@ assertThat("Expected list to be the same instance of arrayList",
 Cirneco provides some matchers for interface [`Iterable`](https://docs.oracle.com/javase/7/docs/api/java/lang/Iterable.html). Hamcrest very often differentiates between matchers for interface `Iterable` and [`Collection`](https://docs.oracle.com/javase/7/docs/api/java/util/Collection.html), while the latter extends the latter. Hence, we find more convenient to provide matchers for the former and eventually check if an instance of a `Collection` is given to get some benefit from methods specifically provided by this interface. 
 
 Moreover, some matchers that can be obtained using the base one are now provided ready to use (e.g. see `hasSizeOne()`).
+
 
 ### Empty matchers
 Here we provided the `empty()` matcher. It is nothing really new, since Hamcrest has `hasSize()`](hhttp://hamcrest.org/JavaHamcrest/javadoc/1.3/org/hamcrest/collection/IsEmptyIterable.html#emptyIterable()), but is more easy-to-read and internally calls `isEmpty()` on the given `Iterable` whenever it is an instance of a [`Collection`](https://docs.oracle.com/javase/7/docs/api/java/util/Collection.html).
@@ -128,6 +130,7 @@ List<Integer> list = new ArrayList<>();
 //Assert
 assertThat("Expected empty list", list, empty());
 ```
+
 
 ***
 ### Size matchers
@@ -155,6 +158,21 @@ list.add(1);
 assertThat("Expected list with size 1", list, hasSizeOne());
 ```
 
+
+***
+### Multiset element with count matcher
+In a [`Multiset`](http://docs.guava-libraries.googlecode.com/git/javadoc/com/google/common/collect/Multiset.html) each element has a count. To assert that an element has a given count, the `elementWithCount()` matcher is provided. A simple example is provided.
+
+```java
+//Act
+Multiset<String> multiset = methodThatReturnsAMultiset();
+
+//Assert
+assertThat("Expected that element \"A\" in the multiset has count 10", multiset, elementWithCount("A", 10));
+```
+
+
+***
 ### Sortable matchers
 Cirneco introduces new matchers to ascertain that a given [`Iterable`](https://docs.oracle.com/javase/7/docs/api/java/lang/Iterable.html) is sorted (or sorted in reverse order). It can be used on an `Iterable` of objects that implements [`Comparable`](https://docs.oracle.com/javase/7/docs/api/java/lang/Comparable.html) or on `Iterable` of whatsoever objects by verifying that it is sorted using a [`Comparator`](http://docs.oracle.com/javase/7/docs/api/java/util/Comparator.html).
 
@@ -187,8 +205,6 @@ The reversed sorting is asserted by the `sortedReversed()` version of the matche
 
 
 
-
-
 ## Map Matchers
 ### Same keyset matcher
 Sometimes it is convenient to assert that two maps have the same keyset. Thus, here comes the new matcher
@@ -207,8 +223,9 @@ Map<String, Number> actualMap = methodReturningMap();
 assertThat("Expected actualMap to have the same keyset of comparisonMap", 
   actualMap, hasSameKeySet(comparisonMap));
 ```
-***
 
+
+***
 ### Multimap element with collection size matcher
 In a [`Multimap`](http://docs.guava-libraries.googlecode.com/git/javadoc/com/google/common/collect/Multimap.html), each key maps a `Collection` of objects. To assert that the size of the collection of a map key is a given value, the matcher 
 `elementCollectionWithSize()` is introduced. An examples follows
@@ -226,8 +243,9 @@ multimap.put("AKey", valuesForKey);
 assertThat(String.format("Expected a collection size for key \"%s\" equals to 3", key), 
   multimap, elementCollectionWithSize(key, 3));
 ```
-***
 
+
+***
 ### Multimap with key set matcher
 To assert that a [`Multimap`](http://docs.guava-libraries.googlecode.com/git/javadoc/com/google/common/collect/Multimap.html) has a given key set, the matcher 
 `hasSameKeySet()` can be used. It works with both another `Multimap` or with a [`Set`](https://docs.oracle.com/javase/7/docs/api/java/util/Set.html). E.g.
@@ -243,8 +261,9 @@ Multimap<String, Integer> multimap = methodReturningMultimap;
 assertThat("Expected a multimap with key set [\"A\", \"B\", \"C"\]", 
   multimap, hasSameKeySet(expectedKeySet));
 ```
-***
 
+
+***
 ### Multimap with key set with size matcher
 To deal with the size of the key set of a [`Multimap`](http://docs.guava-libraries.googlecode.com/git/javadoc/com/google/common/collect/Multimap.html), the matchers `emptyKeySet()` and `keySetWithSize()` are provided. An example follows.
 
@@ -258,11 +277,6 @@ assertThat("Expected a multimap with non-empty key set",
 assertThat("Expected a multimap with key set with size 1", 
   multimap, keySetWithSize(1));
 ```
-
-
-
-
-
 
 
 
@@ -283,11 +297,20 @@ assertThat("Expected a number equals to positive or negative infinity", number, 
 
 You can be more specific with the matchers `negativeInfinity()` and `positiveInfinity()`.
 
+
 ***
 ### Not a number matcher
 To assert that a [`Number`](https://docs.oracle.com/javase/7/docs/api/java/lang/Number.html) does not represent a numeric value you can use the `notANumber()` matcher. 
 
 
-
-
 ## Web Matchers
+This category of matchers aims to support libraries for web based applications. Actually contains only one matcher, but the aim is for a complete coverage of necessary matchers
+
+### Email matcher
+The `email()` matcher aims to assert that a given object has a `toString()` method that returns a valid email address. The matcher uses the [Apache email validator](https://commons.apache.org/proper/commons-validator/apidocs/org/apache/commons/validator/routines/EmailValidator.html)Apache email validator. This validator doesn't cover all the possible email addresses. If you are not validating very strange email addresses (are you a spammer?!?) then you can safely use this matcher as long as you trust the Apache validator.
+
+An example follows
+```java
+//Assert
+assertThat("firstname.lastname+advertising@example.com", email());
+```
