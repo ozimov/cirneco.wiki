@@ -9,7 +9,7 @@ To start using the Hamcrest extension for JDK8 you must import the following dep
 <dependency>
   <artifactId>it.ozimov</artifactId>
   <artifactId>cirneco-hamcrest-jdk8</artifactId>
-  <version>LATEST</version>
+  <version>0.1</version>
   <scope>test</scope>
 </dependency>
 ```
