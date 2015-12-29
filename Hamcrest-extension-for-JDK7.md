@@ -309,7 +309,7 @@ This category of matchers aims to support libraries for web based applications. 
 ### Email matcher
 The `email()` matcher aims to assert that a given object has a `toString()` method that returns a valid email address. The matcher uses the [Apache email validator](https://commons.apache.org/proper/commons-validator/apidocs/org/apache/commons/validator/routines/EmailValidator.html)Apache email validator. This validator doesn't cover all the possible email addresses. If you are not validating very strange email addresses (are you a spammer?!?) then you can safely use this matcher as long as you trust the Apache validator.
 
-An example follows
+An example follows.
 ```java
 //Assert
 assertThat("firstname.lastname+advertising@example.com", email());
