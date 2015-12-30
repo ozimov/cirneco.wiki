@@ -108,8 +108,7 @@ assertThat("Expected list to be the same instance of arrayList",
 
 
 ## Date Matchers
-
-
+Cirneco provides a lot of matchers for [`Date`](https://docs.oracle.com/javase/7/docs/api/java/sql/Date.html). Generally speaking, these matchers are there to provide support to simple date comparison assertions (e.g. to assert that is specific day of the week) or more complex ones (e.g. is a date with given hour and minute).
 
 
 ## Iterable Matchers
