@@ -348,7 +348,7 @@ assertThat("Expected actualMap to have the same keyset of comparisonMap",
 ***
 ### Multimap element with collection size matcher
 In a [`Multimap`](http://docs.guava-libraries.googlecode.com/git/javadoc/com/google/common/collect/Multimap.html), each key maps a `Collection` of objects. To assert that the size of the collection of a map key is a given value, the matcher 
-`keyWithSize()` is introduced. An examples follows
+[`keyWithSize()`](http://ozimov.github.io/cirneco/it/ozimov/cirneco/hamcrest/map/IsMultimapKeyWithCollectionSize.html#keyWithSize-K-int-) is introduced. An examples follows
 
 ```java
 //Arrange
@@ -368,7 +368,7 @@ assertThat(String.format("Expected a collection size for key \"%s\" equals to 3"
 ***
 ### Multimap with keyset matcher
 To assert that a [`Multimap`](http://docs.guava-libraries.googlecode.com/git/javadoc/com/google/common/collect/Multimap.html) has a given keyset, the matcher 
-`hasSameKeySet()` can be used. It works with both another `Multimap` or with a [`Set`](https://docs.oracle.com/javase/7/docs/api/java/util/Set.html). E.g.
+[`hasSameKeySet()`](http://ozimov.github.io/cirneco/it/ozimov/cirneco/hamcrest/map/IsMultimapWithKeySet.html#hasSameKeySet-java.util.Set-) can be used. It works with both another `Multimap` or with a [`Set`](https://docs.oracle.com/javase/7/docs/api/java/util/Set.html). E.g.
 
 ```java
 //Arrange
@@ -385,7 +385,7 @@ assertThat("Expected a multimap with keyset [\"A\", \"B\", \"C"\]",
 
 ***
 ### Multimap with keyset with size matcher
-To deal with the size of the keyset of a [`Multimap`](http://docs.guava-libraries.googlecode.com/git/javadoc/com/google/common/collect/Multimap.html), the matchers `emptyKeySet()` and `keySetWithSize()` are provided. An example follows.
+To deal with the size of the keyset of a [`Multimap`](http://docs.guava-libraries.googlecode.com/git/javadoc/com/google/common/collect/Multimap.html), the matchers [`emptyKeySet()`](http://ozimov.github.io/cirneco/it/ozimov/cirneco/hamcrest/map/IsMultimapWithKeySetSize.html#emptyKeySet--) and [`keySetWithSize()`](http://ozimov.github.io/cirneco/it/ozimov/cirneco/hamcrest/map/IsMultimapWithKeySetSize.html#keySetWithSize-int-) are provided. An example follows.
 
 ```java
 //Act
@@ -402,10 +402,9 @@ assertThat("Expected a multimap with keyset with size 1",
 
 
 ## Number Matchers
-The number specific matchers are not so many.
 
 ### Infinity matchers
-To assert that a [`Number`](https://docs.oracle.com/javase/7/docs/api/java/lang/Number.html) is infinity you can use the new `infinity()` matcher. An example follows.
+To assert that a [`Number`](https://docs.oracle.com/javase/7/docs/api/java/lang/Number.html) is infinity you can use the new [`infinity()`](http://ozimov.github.io/cirneco/it/ozimov/cirneco/hamcrest/number/IsInfinity.html#infinity--) matcher. An example follows.
 
 ```java
 //Act
@@ -415,19 +414,19 @@ Double number = methodReturningADouble();
 assertThat("Expected a number equals to positive or negative infinity", number, infinity());
 ```
 
-You can be more specific with the matchers `negativeInfinity()` and `positiveInfinity()`.
+You can be more specific with the matchers [`negativeInfinity()`](http://ozimov.github.io/cirneco/it/ozimov/cirneco/hamcrest/number/IsNegativeInfinity.html#negativeInfinity--) and [`positiveInfinity()`](http://ozimov.github.io/cirneco/it/ozimov/cirneco/hamcrest/number/IsPositiveInfinity.html#positiveInfinity--).
 
 
 ***
 ### Not a number matcher
-To assert that a [`Number`](https://docs.oracle.com/javase/7/docs/api/java/lang/Number.html) does not represent a numeric value you can use the `notANumber()` matcher. 
+To assert that a [`Number`](https://docs.oracle.com/javase/7/docs/api/java/lang/Number.html) does not represent a numeric value you can use the [`notANumber()`](http://ozimov.github.io/cirneco/it/ozimov/cirneco/hamcrest/number/IsNotANumber.html#notANumber--) matcher. 
 
 
 ## Web Matchers
 This category of matchers aims to support libraries for web based applications. Actually contains only one matcher, but the aim is for a complete coverage of necessary matchers
 
 ### Email matcher
-The `email()` matcher aims to assert that a given object has a `toString()` method that returns a valid email address. The matcher uses the [Apache email validator](https://commons.apache.org/proper/commons-validator/apidocs/org/apache/commons/validator/routines/EmailValidator.html)Apache email validator. This validator doesn't cover all the possible email addresses. If you are not validating very strange email addresses (are you a spammer?!?) then you can safely use this matcher as long as you trust the Apache validator.
+The [`email()`](http://ozimov.github.io/cirneco/it/ozimov/cirneco/hamcrest/web/IsEmail.html#email--) matcher aims to assert that a given object has a `toString()` method that returns a valid email address. The matcher uses the [Apache email validator](https://commons.apache.org/proper/commons-validator/apidocs/org/apache/commons/validator/routines/EmailValidator.html)Apache email validator. This validator doesn't cover all the possible email addresses. If you are not validating very strange email addresses (are you a spammer?!?) then you can safely use this matcher as long as you trust the Apache validator.
 
 An example follows.
 ```java
