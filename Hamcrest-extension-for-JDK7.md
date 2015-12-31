@@ -65,7 +65,7 @@ assertThat("Expected the today to be between yesterday and tomorrow",
 
 ***
 ### Guava Optional matcher
-The Guava users may take benefit of the `emptyGuavaOptional()` matcher. Every time that a method returns an [`com.google.common.base.Optional`](http://docs.guava-libraries.googlecode.com/git/javadoc/com/google/common/base/Optional.html), it is convenient to check that the returned `Optional` is or is not empty as follows:
+The Guava users may take benefit of the [`emptyGuavaOptional()`](http://ozimov.github.io/cirneco/it/ozimov/cirneco/hamcrest/base/IsEmptyGuavaOptional.html#IsEmptyGuavaOptional--) matcher. Every time that a method returns an [`com.google.common.base.Optional`](http://docs.guava-libraries.googlecode.com/git/javadoc/com/google/common/base/Optional.html), it is convenient to check that the returned `Optional` is or is not empty as follows:
 
 ```java
 //Act
@@ -78,7 +78,7 @@ assertThat("Expected the returned optional not to be empty",
 
 ***
 ### Guava Equivalence matcher
-Another matchers based on an useful Guava feature is `equivalentTo()` matcher. Sometimes is convenient to compare objects based on a subset of the object properties. 
+Another matchers based on an useful Guava feature is [`equivalentTo()`](http://ozimov.github.io/cirneco/it/ozimov/cirneco/hamcrest/base/IsEquivalent.html#equivalentTo-T-com.google.common.base.Equivalence-) matcher. Sometimes is convenient to compare objects based on a subset of the object properties. 
 
 E.g., suppose to have an entity from a DB and another that has the same fields except the id. Clearly, the `equals()` method from `Object` should return `false` comparing these two objects. However, you can use [`com.google.common.base.Equivalence`](http://docs.guava-libraries.googlecode.com/git/javadoc/com/google/common/base/Equivalence.html) to write down a custom equivalence checker that amends the id from the comparison. The following example shows this use case.
 
@@ -98,7 +98,7 @@ assertThat("Expected the two instances to be equivalent",
 
 ***
 ### Same instance matcher
-The Hamcrest library already provides a couple of matchers to verify that two objects are the same, i.e. `sameInstance()` and `theInstance()` (they are equivalent). Unfortunately both require the instances to be of the same type. This will prevent the possibility to compare the same instance when downcasted to a parent class or interface. Thus, Cirneco provides a new matcher, `sameInstance()`, to recover from this situation.
+The Hamcrest library already provides a couple of matchers to verify that two objects are the same, i.e. `sameInstance()` and `theInstance()` (they are equivalent). Unfortunately both require the instances to be of the same type. This will prevent the possibility to compare the same instance when downcasted to a parent class or interface. Thus, Cirneco provides a new matcher, [`sameInstance()`](http://ozimov.github.io/cirneco/it/ozimov/cirneco/hamcrest/base/IsSame.html#sameInstance-java.lang.Object-), to recover from this situation.
 
 Here follows an example.
 
