@@ -142,6 +142,7 @@ Clearly, there are some convenience static method that can be used without invok
 * [`hasMonthAndDay(int year, int month, int day)`](http://ozimov.github.io/cirneco/it/ozimov/cirneco/hamcrest/date/IsDate.html#hasMonthAndDay-int-int-).
 
 
+***
 ### Hour, minute, second and millisecond matchers
 In a similar way as for the year, month and day matchers, there are a set of matchers to assert that a [`Date`](https://docs.oracle.com/javase/7/docs/api/java/sql/Date.html) object is in a specific hour, minute, second or millisecond. The [`IsDateWithTime`](http://ozimov.github.io/cirneco/it/ozimov/cirneco/hamcrest/date/IsDateWithTime.html) matcher has a flexible constructor that let you to formulate matchers for all the combinations of the fields hour, minute, second and millisecond. For instance, if you want to be sure that now is is hour `16` and second `59` (of any minute), you can do as follows:
 
@@ -188,6 +189,43 @@ To make life easier, there is a set of convenience static method that can be use
 * [`hasHourMinAndSec(int hour, ClockPeriod clockPeriod, int minute, int second)`](http://ozimov.github.io/cirneco/it/ozimov/cirneco/hamcrest/date/IsDateWithTime.html#hasHourMinAndSec-int-it.ozimov.cirneco.hamcrest.date.utils.ClockPeriod-int-int-).
 * [`hasHourMinSecAndMillis(int hour, int minute, int second, int millisecond)`](http://ozimov.github.io/cirneco/it/ozimov/cirneco/hamcrest/date/IsDateWithTime.html#hasHourMinSecAndMillis-int-int-int-int-int-).
 * [`hasHourMinSecAndMillis(int hour, ClockPeriod clockPeriod,                                                     int minute, int second, int millisecond)`](http://ozimov.github.io/cirneco/it/ozimov/cirneco/hamcrest/date/IsDateWithTime.html#hasHourMinSecAndMillis-int-it.ozimov.cirneco.hamcrest.date.utils.ClockPeriodint-int-int-int-).
+
+
+***
+### Leap year matcher
+To assert that a [`Date`](https://docs.oracle.com/javase/7/docs/api/java/sql/Date.html) object is a _leap year_, the matcher `leapYear()` is provided. A simple example follows:
+```java
+//Arrange
+Date date = new Date();
+
+//Assert
+assertThat("Expected a leap year", date, leapYear());
+```
+
+
+***
+### Month matchers
+To assert that [`Date`](https://docs.oracle.com/javase/7/docs/api/java/sql/Date.html) object is in a specific month of the year, the twelve matchers `january()`, `february()`, ..., `december()` are provided. A simple example follows:
+```java
+//Arrange
+Date date = new Date();
+
+//Assert
+assertThat("Expected the date to be in the month August", date, august());
+```
+
+
+***
+### Week-day matchers
+To assert that [`Date`](https://docs.oracle.com/javase/7/docs/api/java/sql/Date.html) object is in a specific day of the week, the seven matchers `monday()`, `tuesday()`, ..., `sunday()` are provided. A simple example follows:
+```java
+//Arrange
+Date date = new Date();
+
+//Assert
+assertThat("Expected the date to be in the day Friday", date, friday());
+```
+
 
 
 
