@@ -187,7 +187,7 @@ To make life easier, there is a set of convenience static method that can be use
 * [`hasHourMinAndSec(int hour, int minute, int second)`](http://ozimov.github.io/cirneco/it/ozimov/cirneco/hamcrest/date/IsDateWithTime.html#hasHourMinAndSec-int-int-int-).
 * [`hasHourMinAndSec(int hour, ClockPeriod clockPeriod, int minute, int second)`](http://ozimov.github.io/cirneco/it/ozimov/cirneco/hamcrest/date/IsDateWithTime.html#hasHourMinAndSec-int-it.ozimov.cirneco.hamcrest.date.utils.ClockPeriod-int-int-).
 * [`hasHourMinSecAndMillis(int hour, int minute, int second, int millisecond)`](http://ozimov.github.io/cirneco/it/ozimov/cirneco/hamcrest/date/IsDateWithTime.html#hasHourMinSecAndMillis-int-int-int-int-int-).
-* [`hasHourMinSecAndMillis(int hour, ClockPeriod clockPeriod,                                                     int minute, int second, int millisecond)`](http://ozimov.github.io/cirneco/it/ozimov/cirneco/hamcrest/date/IsDateWithTime.html#hasHourMinSecAndMillis-int-it.ozimov.cirneco.hamcrest.date.utils.ClockPeriodint-int-int-int-.
+* [`hasHourMinSecAndMillis(int hour, ClockPeriod clockPeriod,                                                     int minute, int second, int millisecond)`](http://ozimov.github.io/cirneco/it/ozimov/cirneco/hamcrest/date/IsDateWithTime.html#hasHourMinSecAndMillis-int-it.ozimov.cirneco.hamcrest.date.utils.ClockPeriodint-int-int-int-).
 
 
 
