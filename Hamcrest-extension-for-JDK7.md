@@ -32,7 +32,7 @@ The library provides matchers divided into the following categories
 * [*Base*](https://github.com/ozimov/cirneco/wiki/Hamcrest-extension-for-JDK7#base-matchers) - Basic matchers for standard JDK7 classes and [*Guava*](https://github.com/google/guava) base classes.
 * [*Date*](https://github.com/ozimov/cirneco/wiki/Hamcrest-extension-for-JDK7#date-matchers) - Matchers for [`Date`](http://docs.oracle.com/javase/7/docs/api/java/sql/Date.html).
 * [*Iterable*](https://github.com/ozimov/cirneco/wiki/Hamcrest-extension-for-JDK7#iterable-matchers) - Matchers for [`Iterable`](https://docs.oracle.com/javase/7/docs/api/java/lang/Iterable.html).
-* [*Map*](https://github.com/ozimov/cirneco/wiki/Hamcrest-extension-for-JDK7#map-matchers) - Matchers for [`Map`](https://docs.oracle.com/javase/7/docs/api/java/util/Map.html).
+* [*Map*](https://github.com/ozimov/cirneco/wiki/Hamcrest-extension-for-JDK7#map-matchers) - Matchers for [`Map`](https://docs.oracle.com/javase/7/docs/api/java/util/Map.html) and Guava's [`Multimap`](http://docs.guava-libraries.googlecode.com/git/javadoc/com/google/common/collect/Multimap.html).
 * [*Number*](https://github.com/ozimov/cirneco/wiki/Hamcrest-extension-for-JDK7#number-matchers) - Matchers for [`Number`](http://docs.oracle.com/javase/7/docs/api/java/lang/Number.html) objects, i.e. integers and floating numbers.
 * [*Web*](https://github.com/ozimov/cirneco/wiki/Hamcrest-extension-for-JDK7#web-matchers) - Matchers for Web-oriented objects, i.e. emails.
 
