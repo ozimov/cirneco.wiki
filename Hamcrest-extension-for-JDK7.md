@@ -118,7 +118,7 @@ assertThat("Expected list to be the same instance of arrayList",
 Cirneco provides a lot of matchers for [`Date`](https://docs.oracle.com/javase/7/docs/api/java/sql/Date.html). Generally speaking, these matchers are there to provide support to simple date comparison assertions (e.g. to assert that is specific day of the week) or more complex ones (e.g. is a date with given hour and minute).
 
 
-### Year, month, day matchers
+### Year, month and day matchers
 Cirneco provides a set of matchers to assert that a [`Date`](https://docs.oracle.com/javase/7/docs/api/java/sql/Date.html) object is in a specific year, month or day. The [`IsDate`](http://ozimov.github.io/cirneco/it/ozimov/cirneco/hamcrest/date/IsDate.html) matcher has a flexible constructor that let you to formulate matchers for all the combinations of the fields year, month and day. For instance, if you want to be sure that now is a day `28` of year `2015`, you can do as follows:
 
 ```java
@@ -135,11 +135,60 @@ assertThat("Expected that today is day 28 of any month of year 2015",
 
 Clearly, there are some convenience static method that can be used without invoking the constructor. They are listed here:
 * [`hasYear(int year)`](http://ozimov.github.io/cirneco/it/ozimov/cirneco/hamcrest/date/IsDate.html#hasYear-int-).
-* [`hasMonth(int month)`](http://ozimov.github.io/cirneco/it/ozimov/cirneco/hamcrest/date/IsDate.html#hasMonth-java.lang.Integer-).
-* [`hasDay(int day)`](http://ozimov.github.io/cirneco/it/ozimov/cirneco/hamcrest/date/IsDate.html#hasDay-java.lang.Integer-).
+* [`hasMonth(int month)`](http://ozimov.github.io/cirneco/it/ozimov/cirneco/hamcrest/date/IsDate.html#hasMonth-int-).
+* [`hasDay(int day)`](http://ozimov.github.io/cirneco/it/ozimov/cirneco/hamcrest/date/IsDate.html#hasDay-int-).
 * [`hasYearAndMonth(int year, int month)`](http://ozimov.github.io/cirneco/it/ozimov/cirneco/hamcrest/date/IsDate.html#hasYearAndMonth-int-int-).
-* [`hasYearMonthAndDay(int year, int month, int day)`](http://ozimov.github.io/cirneco/it/ozimov/cirneco/hamcrest/date/IsDate.html#hasYearMonthAndDay-java.lang.Integer-java.lang.Integer-java.lang.Integer-).
-* [`hasMonthAndDay(int year, int month, int day)`](http://ozimov.github.io/cirneco/it/ozimov/cirneco/hamcrest/date/IsDate.html#hasYearMonthAndDay-java.lang.Integer-java.lang.Integer-java.lang.Integer-).
+* [`hasYearMonthAndDay(int year, int month, int day)`](http://ozimov.github.io/cirneco/it/ozimov/cirneco/hamcrest/date/IsDate.html#hasYearMonthAndDay-int-int-).
+* [`hasMonthAndDay(int year, int month, int day)`](http://ozimov.github.io/cirneco/it/ozimov/cirneco/hamcrest/date/IsDate.html#hasMonthAndDay-int-int-).
+
+
+### Hour, minute, second and millisecond matchers
+In a similar way as for the year, month and day matchers, there are a set of matchers to assert that a [`Date`](https://docs.oracle.com/javase/7/docs/api/java/sql/Date.html) object is in a specific hour, minute, second or millisecond. The [`IsDateWithTime`](http://ozimov.github.io/cirneco/it/ozimov/cirneco/hamcrest/date/IsDateWithTime.html) matcher has a flexible constructor that let you to formulate matchers for all the combinations of the fields hour, minute, second and millisecond. For instance, if you want to be sure that now is is hour `16` and second `59` (of any minute), you can do as follows:
+
+```java
+//Arrange
+Date date = new Date(); //Don't do it at home :) 
+int expectedHour = 16;
+int expectedMinute = null;
+int expectedSecond = 59;
+int expectedMillisecond = null;
+
+//Assert
+assertThat("Expected that now hour 16 and second 59 of any minute and millisecond", 
+  now, new IsDateWithTime(expectedHour, expectedMinute, expectedSecond, expectedMillisecond);
+```
+
+Moreover, we support also the _12-hours_ clock period. So, the previous example would be
+
+```java
+//Arrange
+Date date = new Date(); //Don't do it at home :) 
+int expectedHour = 4;
+ClockPeriod clockPeriod = ClockPeriod.PM;
+int expectedMinute = null;
+int expectedSecond = 59;
+int expectedMillisecond = null;
+
+//Assert
+assertThat("Expected that now hour 16 and second 59 of any minute and millisecond", 
+  now, new IsDateWithTime(expectedHour, clockPeriod, expectedMinute, expectedSecond, expectedMillisecond);
+``` 
+
+Observer that by default the _24-hours_ clock period is considered.
+
+To make life easier, there is a set of convenience static method that can be used without invoking the constructor. They are listed here:
+* [`hasHour(int hour)`](http://ozimov.github.io/cirneco/it/ozimov/cirneco/hamcrest/date/IsDateWithTime.html#hasHour-int-).
+* [`hasHour(int hour, ClockPeriod clockPeriod)`](http://ozimov.github.io/cirneco/it/ozimov/cirneco/hamcrest/date/IsDateWithTime.html#hasHour-int-it.ozimov.cirneco.hamcrest.date.utils.ClockPeriod-).
+* [`hasMinute(final int minute)`](http://ozimov.github.io/cirneco/it/ozimov/cirneco/hamcrest/date/IsDateWithTime.html#hasMinute-int-).
+* [`hasSecond(final int second)`](http://ozimov.github.io/cirneco/it/ozimov/cirneco/hamcrest/date/IsDateWithTime.html#hasSecond-int-).
+* [`hasMillisecond(final int millisecond)`](http://ozimov.github.io/cirneco/it/ozimov/cirneco/hamcrest/date/IsDateWithTime.html#hasMillisecond-int-).
+* [`hasHourAndMin(int hour, final int minute)`](http://ozimov.github.io/cirneco/it/ozimov/cirneco/hamcrest/date/IsDateWithTime.html#hasHourAndMin-int-int-).
+* [`hasHourAndMin(int hour, final ClockPeriod clockPeriod, int minute)`](http://ozimov.github.io/cirneco/it/ozimov/cirneco/hamcrest/date/IsDateWithTime.html#hasHourAndMin-int-it.ozimov.cirneco.hamcrest.date.utils.ClockPeriod-int-).
+* [`hasHourMinAndSec(int hour, int minute, int second)`](http://ozimov.github.io/cirneco/it/ozimov/cirneco/hamcrest/date/IsDateWithTime.html#hasHourMinAndSec-int-int-int-).
+* [`hasHourMinAndSec(int hour, ClockPeriod clockPeriod, int minute, int second)`](http://ozimov.github.io/cirneco/it/ozimov/cirneco/hamcrest/date/IsDateWithTime.html#hasHourMinAndSec-int-it.ozimov.cirneco.hamcrest.date.utils.ClockPeriod-int-int-).
+* [`hasHourMinSecAndMillis(int hour, int minute, int second, int millisecond)`](http://ozimov.github.io/cirneco/it/ozimov/cirneco/hamcrest/date/IsDateWithTime.html#hasHourMinSecAndMillis-int-int-int-int-int-).
+* [`hasHourMinSecAndMillis(int hour, ClockPeriod clockPeriod,                                                     int minute, int second, int millisecond)`](http://ozimov.github.io/cirneco/it/ozimov/cirneco/hamcrest/date/IsDateWithTime.html#hasHourMinSecAndMillis-int-it.ozimov.cirneco.hamcrest.date.utils.ClockPeriodint-int-int-int-.
+
 
 
 ## Iterable Matchers
