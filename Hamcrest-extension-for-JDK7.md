@@ -15,8 +15,8 @@ To start using the extension for JDK7, simply import the following dependency in
 If you don't use _Maven_, go [here](http://mvnrepository.com/artifact/it.ozimov/cirneco-hamcrest-jdk7/0.1) to see how to import using another build automation tool (e.g. _Gradle_, _Grape_, etc.).
 
 If you prefer, you can directly import the _jar_ from here:
-http://search.maven.org/remotecontent?filepath=it/ozimov/cirneco-hamcrest-jdk7/0.1/cirneco-hamcrest-jdk7-0.1.jar
 
+[`http://search.maven.org/remotecontent?filepath=it/ozimov/cirneco-hamcrest-jdk7/0.1/cirneco-hamcrest-jdk7-0.1.jar`](http://search.maven.org/remotecontent?filepath=it/ozimov/cirneco-hamcrest-jdk7/0.1/cirneco-hamcrest-jdk7-0.1.jar)
 
 
 Once that you have the jar available, in your unit test class you should import all the new matchers as follows:
