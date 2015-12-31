@@ -18,7 +18,8 @@ If you prefer, you can directly import the _jar_ from here:
 http://search.maven.org/remotecontent?filepath=it/ozimov/cirneco-hamcrest-jdk7/0.1/cirneco-hamcrest-jdk7-0.1.jar
 
 
-Then, in your unit test class you should import all the new matchers as follows:
+
+Once that you have the jar available, in your unit test class you should import all the new matchers as follows:
 
 ```java
 import static it.ozimov.cirneco.assertions.hamcrest.CirnecoMatchersJ7.*;
@@ -117,6 +118,30 @@ assertThat("Expected list to be the same instance of arrayList",
 Cirneco provides a lot of matchers for [`Date`](https://docs.oracle.com/javase/7/docs/api/java/sql/Date.html). Generally speaking, these matchers are there to provide support to simple date comparison assertions (e.g. to assert that is specific day of the week) or more complex ones (e.g. is a date with given hour and minute).
 
 
+### Year, month, day matchers
+Cirneco provides a set of matchers to assert that a [`Date`](https://docs.oracle.com/javase/7/docs/api/java/sql/Date.html) object is in a specific year, month or day. The [`IsDate`](http://ozimov.github.io/cirneco/it/ozimov/cirneco/hamcrest/date/IsDate.html) matcher has a flexible constructor that let you to formulate matchers for all the combinations of the fields year, month and day. For instance, if you want to be sure that now is a day `28` of year `2015`, you can do as follows:
+
+```java
+//Arrange
+Date date = new Date(); //Don't do it at home :) 
+int expectedDay = 28;
+int expectedMonth = null;
+int expectedYear = 2015;
+
+//Assert
+assertThat("Expected that today is day 28 of any month of year 2015", 
+  now, new IsDate(expectedYear, expectedMonth, expectedDay));
+```
+
+Clearly, there are some convenience static method that can be used without invoking the constructor. They are listed here:
+* [`hasYear(int year)`](http://ozimov.github.io/cirneco/it/ozimov/cirneco/hamcrest/date/IsDate.html#hasYear-int-).
+* [`hasMonth(int month)`](http://ozimov.github.io/cirneco/it/ozimov/cirneco/hamcrest/date/IsDate.html#hasMonth-java.lang.Integer-).
+* [`hasDay(int day)`](http://ozimov.github.io/cirneco/it/ozimov/cirneco/hamcrest/date/IsDate.html#hasDay-java.lang.Integer-).
+* [`hasYearAndMonth(int year, int month)`](http://ozimov.github.io/cirneco/it/ozimov/cirneco/hamcrest/date/IsDate.html#hasYearAndMonth-int-int-).
+* [`hasYearMonthAndDay(int year, int month, int day)`](http://ozimov.github.io/cirneco/it/ozimov/cirneco/hamcrest/date/IsDate.html#hasYearMonthAndDay-java.lang.Integer-java.lang.Integer-java.lang.Integer-).
+* [`hasMonthAndDay(int year, int month, int day)`](http://ozimov.github.io/cirneco/it/ozimov/cirneco/hamcrest/date/IsDate.html#hasYearMonthAndDay-java.lang.Integer-java.lang.Integer-java.lang.Integer-).
+
+
 ## Iterable Matchers
 
 Cirneco provides some matchers for interface [`Iterable`](https://docs.oracle.com/javase/7/docs/api/java/lang/Iterable.html). Hamcrest very often differentiates between matchers for interface `Iterable` and [`Collection`](https://docs.oracle.com/javase/7/docs/api/java/util/Collection.html), while the latter extends the latter. Hence, we find more convenient to provide matchers for the former and eventually check if an instance of a `Collection` is given to get some benefit from methods specifically provided by this interface. 
@@ -124,10 +149,10 @@ Cirneco provides some matchers for interface [`Iterable`](https://docs.oracle.co
 Moreover, some matchers that can be obtained using the base one are now provided ready to use (e.g. see `hasSizeOne()`).
 
 
-### Empty matchers
-Here we provided the `empty()` matcher. It is nothing really new, since Hamcrest has `hasSize()`](hhttp://hamcrest.org/JavaHamcrest/javadoc/1.3/org/hamcrest/collection/IsEmptyIterable.html#emptyIterable()), but is more easy-to-read and internally calls `isEmpty()` on the given `Iterable` whenever it is an instance of a [`Collection`](https://docs.oracle.com/javase/7/docs/api/java/util/Collection.html).
+### Empty matcher
+Cirneco provides the `empty()` matcher. It is nothing really new, since Hamcrest has `hasSize()`](hhttp://hamcrest.org/JavaHamcrest/javadoc/1.3/org/hamcrest/collection/IsEmptyIterable.html#emptyIterable()), but is more easy-to-read and internally calls `isEmpty()` on the given `Iterable` whenever it is an instance of a [`Collection`](https://docs.oracle.com/javase/7/docs/api/java/util/Collection.html).
 
-The common use would be
+The common use would be:
 ```java
 //Arrange
 List<Integer> list = new ArrayList<>(); 
