@@ -31,7 +31,7 @@ There may be a clash with the firm of such another statically imported method fr
 The library provides matchers divided into the following categories
 * [*Base*](https://github.com/ozimov/cirneco/wiki/Hamcrest-extension-for-JDK7#base-matchers) - Basic matchers for standard JDK7 classes and [*Guava*](https://github.com/google/guava) base classes.
 * [*Date*](https://github.com/ozimov/cirneco/wiki/Hamcrest-extension-for-JDK7#date-matchers) - Matchers for [`Date`](http://docs.oracle.com/javase/7/docs/api/java/sql/Date.html).
-* [*Iterable*](https://github.com/ozimov/cirneco/wiki/Hamcrest-extension-for-JDK7#iterable-matchers) - Matchers for [`Iterable`](https://docs.oracle.com/javase/7/docs/api/java/lang/Iterable.html).
+* [*Iterable*](https://github.com/ozimov/cirneco/wiki/Hamcrest-extension-for-JDK7#iterable-matchers) - Matchers for [`Iterable`](https://docs.oracle.com/javase/7/docs/api/java/lang/Iterable.html) and some Guava's `Iterable` implementation, like [`Multiset`](http://docs.guava-libraries.googlecode.com/git/javadoc/com/google/common/collect/Multiset.html).
 * [*Map*](https://github.com/ozimov/cirneco/wiki/Hamcrest-extension-for-JDK7#map-matchers) - Matchers for [`Map`](https://docs.oracle.com/javase/7/docs/api/java/util/Map.html) and Guava's [`Multimap`](http://docs.guava-libraries.googlecode.com/git/javadoc/com/google/common/collect/Multimap.html).
 * [*Number*](https://github.com/ozimov/cirneco/wiki/Hamcrest-extension-for-JDK7#number-matchers) - Matchers for [`Number`](http://docs.oracle.com/javase/7/docs/api/java/lang/Number.html) objects, i.e. integers and floating numbers.
 * [*Web*](https://github.com/ozimov/cirneco/wiki/Hamcrest-extension-for-JDK7#web-matchers) - Matchers for Web-oriented objects, i.e. emails.
@@ -230,16 +230,15 @@ assertThat("Expected the date to be in the day Friday", date, friday());
 
 
 ## Iterable Matchers
+Cirneco provides some matchers for the interface [`Iterable`](https://docs.oracle.com/javase/7/docs/api/java/lang/Iterable.html). Hamcrest very often differentiates between matchers for interfaces `Iterable` and [`Collection`](https://docs.oracle.com/javase/7/docs/api/java/util/Collection.html), even if the latter extends the latter. Hence, we find more convenient to provide matchers for the former and eventually check if an instance of a `Collection` is given to get some benefit from methods specifically provided by this interface. 
 
-Cirneco provides some matchers for interface [`Iterable`](https://docs.oracle.com/javase/7/docs/api/java/lang/Iterable.html). Hamcrest very often differentiates between matchers for interface `Iterable` and [`Collection`](https://docs.oracle.com/javase/7/docs/api/java/util/Collection.html), while the latter extends the latter. Hence, we find more convenient to provide matchers for the former and eventually check if an instance of a `Collection` is given to get some benefit from methods specifically provided by this interface. 
-
-Moreover, some matchers that can be obtained using the base one are now provided ready to use (e.g. see `hasSizeOne()`).
+Moreover, some matchers that can be obtained using the base one are now provided ready to use (e.g. see [`hasSizeOne()`](http://ozimov.github.io/cirneco/it/ozimov/cirneco/hamcrest/iterable/IsIterableWithSize.html#hasSizeOne--)).
 
 
 ### Empty matcher
-Cirneco provides the `empty()` matcher. It is nothing really new, since Hamcrest has `hasSize()`](hhttp://hamcrest.org/JavaHamcrest/javadoc/1.3/org/hamcrest/collection/IsEmptyIterable.html#emptyIterable()), but is more easy-to-read and internally calls `isEmpty()` on the given `Iterable` whenever it is an instance of a [`Collection`](https://docs.oracle.com/javase/7/docs/api/java/util/Collection.html).
+Cirneco provides the [`empty()`](http://ozimov.github.io/cirneco/it/ozimov/cirneco/hamcrest/iterable/IsEmptyIterable.html#empty--) matcher. It is nothing really new, since Hamcrest has [`emptyIterable()`](http://hamcrest.org/JavaHamcrest/javadoc/1.3/org/hamcrest/collection/IsEmptyIterable.html#emptyIterable()), but is more _easy-to-read_ and internally calls `isEmpty()` on the given `Iterable` whenever it is an instance of a [`Collection`](https://docs.oracle.com/javase/7/docs/api/java/util/Collection.html) to gain some eventual speed-up.
 
-The common use would be:
+The common use for this matcher would be:
 ```java
 //Arrange
 List<Integer> list = new ArrayList<>(); 
@@ -251,9 +250,9 @@ assertThat("Expected empty list", list, empty());
 
 ***
 ### Size matchers
-Hamcrest provides a matchers to check the size of a [`Collection`](https://docs.oracle.com/javase/7/docs/api/java/util/Collection.html) (i.e. see [`hasSize()`](http://hamcrest.org/JavaHamcrest/javadoc/1.3/org/hamcrest/collection/IsCollectionWithSize.html#hasSize%28int%29)) and of an [`Iterable`](https://docs.oracle.com/javase/7/docs/api/java/lang/Iterable.html) (see [`iterableWithSize()`](http://hamcrest.org/JavaHamcrest/javadoc/1.3/org/hamcrest/collection/IsIterableWithSize.html#iterableWithSize%28int%29)), but the latter doesn't take any benefit from the type of `Iterable` (i.e., if it is a `Collection` you can still use method `size()`). Cirneco provides new matchers aimed by the same spirit but more general and effective. In fact, the new matchers are designed to work with `Iterable` and to take benefit of the actual implementation. 
+Hamcrest provides a matcher to check the size of a [`Collection`](https://docs.oracle.com/javase/7/docs/api/java/util/Collection.html) (i.e. see [`hasSize()`](http://hamcrest.org/JavaHamcrest/javadoc/1.3/org/hamcrest/collection/IsCollectionWithSize.html#hasSize%28int%29)) and of an [`Iterable`](https://docs.oracle.com/javase/7/docs/api/java/lang/Iterable.html) (see [`iterableWithSize()`](http://hamcrest.org/JavaHamcrest/javadoc/1.3/org/hamcrest/collection/IsIterableWithSize.html#iterableWithSize%28int%29)), but the latter doesn't take any benefit from the type of `Iterable` (i.e., if it is a `Collection` you can still use method `size()`). Cirneco provides new matchers aimed by the same spirit, but more general and effective. In fact, the new matchers are designed to work with any `Iterable` but to eventually take benefit of the actual implementation. 
 
-So, you can use `hasSize()`, but also for an `Iterable`, e.g.
+So, you can use [`hasSize()`](http://ozimov.github.io/cirneco/it/ozimov/cirneco/hamcrest/iterable/IsIterableWithSize.html#hasSize-int-) also for an `Iterable`, e.g.
 
 ```java
 //Arrange
@@ -264,7 +263,7 @@ list.add(1);
 assertThat("Expected list with size 1", list, hasSize(1));
 ```
 
-but if you are *lazy* you can use `hasSizeOne()`, `hasSizeTwo()`, ..., `hasSizeFive()`. Even if this seems not really useful or redundant, it is very convenient, for at least two reasons: *i)* it is more easy-to-read and *ii)* a good IDE (e.g. *IntelliJ*) can let you type the initials of the matcher to get it from a dropdown from the autocompletion widget (e.g typing "hso" the `hasSizeOne()` matcher will appear). So, the previous example is equivalent to the following code.
+but if you are *lazy* you can use [`hasSizeOne()`](http://ozimov.github.io/cirneco/it/ozimov/cirneco/hamcrest/iterable/IsIterableWithSize.html#hasSizeOne--), [`hasSizeTwo()`](http://ozimov.github.io/cirneco/it/ozimov/cirneco/hamcrest/iterable/IsIterableWithSize.html#hasSizeTwo--), ..., [`hasSizeFive()`](http://ozimov.github.io/cirneco/it/ozimov/cirneco/hamcrest/iterable/IsIterableWithSize.html#hasSizeFive--). Even if this seems not really useful or redundant, it is very convenient, for at least two reasons: *i)* it is more easy-to-read and *ii)* a good IDE (e.g. *IntelliJ*) can let you type the initials of the matcher to get it from a dropdown from the autocompletion widget (e.g typing "hso" the `hasSizeOne()` matcher will appear). So, the previous example is equivalent to the following code.
 
 ```java
 //Arrange
@@ -278,7 +277,7 @@ assertThat("Expected list with size 1", list, hasSizeOne());
 
 ***
 ### Multiset element with count matcher
-In a [`Multiset`](http://docs.guava-libraries.googlecode.com/git/javadoc/com/google/common/collect/Multiset.html) each element has a count. To assert that an element has a given count, the `elementWithCount()` matcher is provided. A simple example is provided.
+In a [`Multiset`](http://docs.guava-libraries.googlecode.com/git/javadoc/com/google/common/collect/Multiset.html) each element has a count. To assert that an element has a given count, the [`elementWithCount()`](http://ozimov.github.io/cirneco/it/ozimov/cirneco/hamcrest/iterable/IsMultisetElementWithCount.html#elementWithCount-E-int-) matcher is provided. A simple example is provided.
 
 ```java
 //Act
@@ -291,7 +290,11 @@ assertThat("Expected that element \"A\" in the multiset has count 10", multiset,
 
 ***
 ### Sortable matchers
-Cirneco introduces new matchers to ascertain that a given [`Iterable`](https://docs.oracle.com/javase/7/docs/api/java/lang/Iterable.html) is sorted (or sorted in reverse order). It can be used on an `Iterable` of objects that implements [`Comparable`](https://docs.oracle.com/javase/7/docs/api/java/lang/Comparable.html) or on `Iterable` of whatsoever objects by verifying that it is sorted using a [`Comparator`](http://docs.oracle.com/javase/7/docs/api/java/util/Comparator.html).
+Cirneco introduces new matchers to ascertain that a given [`Iterable`](https://docs.oracle.com/javase/7/docs/api/java/lang/Iterable.html) is sorted or sorted in reverse order, with matchers [`sorted()`](http://ozimov.github.io/cirneco/it/ozimov/cirneco/hamcrest/iterable/IsSortedIterable.html#sorted--) and [`sortedReversed()`](http://ozimov.github.io/cirneco/it/ozimov/cirneco/hamcrest/iterable/IsSortedIterable.html#sortedReversed--), respectively. These matchers must be used on an `Iterable` of objects that implement [`Comparable`](https://docs.oracle.com/javase/7/docs/api/java/lang/Comparable.html) 
+
+If an `Iterable` of whatsoever objects is given, by verifying that it is sorted it can be used a [`Comparator`](http://docs.oracle.com/javase/7/docs/api/java/util/Comparator.html) along with the two matchers that accept a `Comparator`, i.e. [`sorted()`](http://ozimov.github.io/cirneco/it/ozimov/cirneco/hamcrest/iterable/IsSortedIterableWithComparator.html#sorted-java.util.Comparator-) and [`sortedReversed()`](http://ozimov.github.io/cirneco/it/ozimov/cirneco/hamcrest/iterable/IsSortedIterableWithComparator.html#sortedReversed-java.util.Comparator-).
+
+Some examples follow:
 
 ```java
 //Arrange
@@ -325,7 +328,7 @@ The reversed sorting is asserted by the `sortedReversed()` version of the matche
 ## Map Matchers
 ### Same keyset matcher
 Sometimes it is convenient to assert that two maps have the same keyset. Thus, here comes the new matcher
-`hasSameKeySet()`. The following example shows a possible use case.
+[`hasSameKeySet()`](http://ozimov.github.io/cirneco/it/ozimov/cirneco/hamcrest/map/IsMapWithSameKeySet.html#hasSameKeySet-java.util.Map-). The following example shows a possible use case.
 
 ```java
 //Arrange
@@ -363,8 +366,8 @@ assertThat(String.format("Expected a collection size for key \"%s\" equals to 3"
 
 
 ***
-### Multimap with key set matcher
-To assert that a [`Multimap`](http://docs.guava-libraries.googlecode.com/git/javadoc/com/google/common/collect/Multimap.html) has a given key set, the matcher 
+### Multimap with keyset matcher
+To assert that a [`Multimap`](http://docs.guava-libraries.googlecode.com/git/javadoc/com/google/common/collect/Multimap.html) has a given keyset, the matcher 
 `hasSameKeySet()` can be used. It works with both another `Multimap` or with a [`Set`](https://docs.oracle.com/javase/7/docs/api/java/util/Set.html). E.g.
 
 ```java
@@ -375,23 +378,23 @@ Set<String> expectedKeySet = ImmutableSet.of("A", "B", "C");
 Multimap<String, Integer> multimap = methodReturningMultimap;
 
 //Assert
-assertThat("Expected a multimap with key set [\"A\", \"B\", \"C"\]", 
+assertThat("Expected a multimap with keyset [\"A\", \"B\", \"C"\]", 
   multimap, hasSameKeySet(expectedKeySet));
 ```
 
 
 ***
-### Multimap with key set with size matcher
-To deal with the size of the key set of a [`Multimap`](http://docs.guava-libraries.googlecode.com/git/javadoc/com/google/common/collect/Multimap.html), the matchers `emptyKeySet()` and `keySetWithSize()` are provided. An example follows.
+### Multimap with keyset with size matcher
+To deal with the size of the keyset of a [`Multimap`](http://docs.guava-libraries.googlecode.com/git/javadoc/com/google/common/collect/Multimap.html), the matchers `emptyKeySet()` and `keySetWithSize()` are provided. An example follows.
 
 ```java
 //Act
 Multimap<String, Integer> multimap = methodReturningMultimap;
 
 //Assert
-assertThat("Expected a multimap with non-empty key set", 
+assertThat("Expected a multimap with non-empty keyset", 
   multimap, not(emptyKeySet()));
-assertThat("Expected a multimap with key set with size 1", 
+assertThat("Expected a multimap with keyset with size 1", 
   multimap, keySetWithSize(1));
 ```
 
