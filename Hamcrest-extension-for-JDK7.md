@@ -193,13 +193,25 @@ To make life easier, there is a set of convenience static method that can be use
 
 ***
 ### Leap year matcher
-To assert that a [`Date`](https://docs.oracle.com/javase/7/docs/api/java/sql/Date.html) object is a _leap year_, the matcher `leapYear()` is provided. A simple example follows:
+To assert that a [`Date`](https://docs.oracle.com/javase/7/docs/api/java/sql/Date.html) object is a _leap year_, the matcher [`leapYear()`](http://ozimov.github.io/cirneco/it/ozimov/cirneco/hamcrest/date/IsDateInLeapYear.html#leapYear--) is provided. A simple example follows:
 ```java
 //Arrange
 Date date = new Date();
 
 //Assert
 assertThat("Expected a leap year", date, leapYear());
+```
+
+
+***
+### Week of the year matcher
+To assert that a [`Date`](https://docs.oracle.com/javase/7/docs/api/java/sql/Date.html) object is in a specific week of the year (i.e. a number between 1 and 53 according to the _ISO 8601 standard_), the matcher [`inWeekOfYear()`](http://ozimov.github.io/cirneco/it/ozimov/cirneco/hamcrest/date/IsDateInWeekOfYear.html#inWeekOfYear-int-) is provided. A simple example follows:
+```java
+//Act
+Date date = methodThatReturnsFirstOfJanuary2016();
+
+//Assert
+assertThat("Expected 2016-01-01 to be in week 53 of the year (2015)", date, IsDateInWeekOfYear.inWeekOfYear(53));
 ```
 
 
@@ -245,6 +257,23 @@ List<Integer> list = new ArrayList<>();
 
 //Assert
 assertThat("Expected empty list", list, empty());
+```
+
+
+***
+### Has distinct elements matcher
+To assert that an Iterable` contains only distinct elements (i.e. has no duplicates), Cirneco provides the [`hasDistinctElements()()`](http://ozimov.github.io/cirneco/it/ozimov/cirneco/hamcrest/iterable/IsIterableWithDistinctElements.html#hasDistinctElements--) matcher. 
+
+The common use for this matcher would be:
+```java
+//Arrange
+List<Integer> list = new ArrayList<>(); 
+list.add(1);
+list.add(2);
+list.add(3);
+
+//Assert
+assertThat("Expected list without duplicates", list, hasDistinctElements()); //Success
 ```
 
 
