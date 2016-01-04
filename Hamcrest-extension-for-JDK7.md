@@ -7,16 +7,16 @@ To start using the extension for JDK7, simply import the following dependency in
 <dependency>
   <artifactId>it.ozimov</artifactId>
   <artifactId>cirneco-hamcrest-jdk7</artifactId>
-  <version>0.1</version>
+  <version>0.2</version>
   <scope>test</scope>
 </dependency>
 ```
 
-If you don't use _Maven_, go [here](http://mvnrepository.com/artifact/it.ozimov/cirneco-hamcrest-jdk7/0.1) to see how to import using another build automation tool (e.g. _Gradle_, _Grape_, etc.).
+If you don't use _Maven_, go [here](http://mvnrepository.com/artifact/it.ozimov/cirneco-hamcrest-jdk7/0.2) to see how to import using another build automation tool (e.g. _Gradle_, _Grape_, etc.).
 
 If you prefer, you can directly import the _jar_ from here:
 
-[`http://search.maven.org/remotecontent?filepath=it/ozimov/cirneco-hamcrest-jdk7/0.1/cirneco-hamcrest-jdk7-0.1.jar`](http://search.maven.org/remotecontent?filepath=it/ozimov/cirneco-hamcrest-jdk7/0.1/cirneco-hamcrest-jdk7-0.1.jar)
+[`http://search.maven.org/remotecontent?filepath=it/ozimov/cirneco-hamcrest-jdk7/0.2/cirneco-hamcrest-jdk7-0.2.jar`](http://search.maven.org/remotecontent?filepath=it/ozimov/cirneco-hamcrest-jdk7/0.2/cirneco-hamcrest-jdk7-0.2.jar)
 
 
 Once that you have the jar available, in your unit test class you should import all the new matchers as follows:
@@ -431,7 +431,11 @@ assertThat("Expected a multimap with keyset with size 1",
 
 
 ## Number Matchers
+### Positive/Negative matchers
+To assert that a [`Number`](https://docs.oracle.com/javase/7/docs/api/java/lang/Number.html) is positive or negative, the [`positive()`](http://ozimov.github.io/cirneco/it/ozimov/cirneco/hamcrest/number/IsPositive.html#positive--) and [`negative()`](http://ozimov.github.io/cirneco/it/ozimov/cirneco/hamcrest/number/IsNegative.html#negative--) matchers have been added, respectively.
 
+
+***
 ### Infinity matchers
 To assert that a [`Number`](https://docs.oracle.com/javase/7/docs/api/java/lang/Number.html) is infinity you can use the new [`infinity()`](http://ozimov.github.io/cirneco/it/ozimov/cirneco/hamcrest/number/IsInfinity.html#infinity--) matcher. An example follows.
 
