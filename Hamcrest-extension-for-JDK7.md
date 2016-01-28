@@ -5,7 +5,7 @@ This page describes the Hamcrest extension for JDK7.
 To start using the extension for JDK7, simply import the following dependency in your `pom.xml`.
 ```xml
 <dependency>
-  <artifactId>it.ozimov</artifactId>
+  <groupId>it.ozimov</groupId>
   <artifactId>java7-hamcrest-matchers</artifactId>
   <version>0.4.0</version>
   <scope>test</scope>
