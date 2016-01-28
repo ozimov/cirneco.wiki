@@ -7,7 +7,7 @@ As stated in the home, we remark that **the Hamcrest extension for JDK8 embeds a
 To start using the Hamcrest extension for JDK8 you must import the following dependency in your `pom.xml`.
 ```xml
 <dependency>
-  <artifactId>it.ozimov</artifactId>
+  <groupId>it.ozimov</groupId>
   <artifactId>java8-hamcrest-matchers</artifactId>
   <version>0.4.0</version>
   <scope>test</scope>
