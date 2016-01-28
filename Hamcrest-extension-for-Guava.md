@@ -5,7 +5,7 @@ This page describes the Hamcrest extension for [Google Guava](https://github.com
 To start using the extension for Guava, simply import the following dependency in your `pom.xml`.
 ```xml
 <dependency>
-  <artifactId>it.ozimov</artifactId>
+  <groupId>it.ozimov</groupId>
   <artifactId>guava-hamcrest-matchers</artifactId>
   <version>0.4.0</version>
   <scope>test</scope>
@@ -35,7 +35,7 @@ The library provides matchers divided into the following categories
 
 ## Base Matchers
 ### Guava Optional matcher
-The Guava users may take benefit of the [`emptyGuavaOptional()`](http://ozimov.github.io/cirneco/it/ozimov/cirneco/hamcrest/base/IsEmptyGuavaOptional.html#IsEmptyGuavaOptional--) matcher. Every time that a method returns an [`com.google.common.base.Optional`](http://docs.guava-libraries.googlecode.com/git/javadoc/com/google/common/base/Optional.html), it is convenient to check that the returned `Optional` is or is not empty as follows:
+The Guava users may take benefit of the [`emptyGuavaOptional()`](http://ozimov.github.io/cirneco/it/ozimov/cirneco/hamcrest/guava/base/IsEmptyGuavaOptional.html#IsEmptyGuavaOptional--) matcher. Every time that a method returns an [`com.google.common.base.Optional`](http://docs.guava-libraries.googlecode.com/git/javadoc/com/google/common/base/Optional.html), it is convenient to check that the returned `Optional` is or is not empty as follows:
 
 ```java
 //Act
@@ -48,7 +48,7 @@ assertThat("Expected the returned optional not to be empty",
 
 ***
 ### Guava Equivalence matcher
-Another matchers based on an useful Guava feature is [`equivalentTo()`](http://ozimov.github.io/cirneco/it/ozimov/cirneco/hamcrest/base/IsEquivalent.html#equivalentTo-T-com.google.common.base.Equivalence-) matcher. Sometimes is convenient to compare objects based on a subset of the object properties. 
+Another matchers based on an useful Guava feature is [`equivalentTo()`](http://ozimov.github.io/cirneco/it/ozimov/cirneco/hamcrest/guava/base/IsEquivalent.html#equivalentTo-T-com.google.common.base.Equivalence-) matcher. Sometimes is convenient to compare objects based on a subset of the object properties. 
 
 E.g., suppose to have an entity from a DB and another that has the same fields except the id. Clearly, the `equals()` method from `Object` should return `false` comparing these two objects. However, you can use [`com.google.common.base.Equivalence`](http://docs.guava-libraries.googlecode.com/git/javadoc/com/google/common/base/Equivalence.html) to write down a custom equivalence checker that amends the id from the comparison. The following example shows this use case.
 
@@ -69,7 +69,7 @@ assertThat("Expected the two instances to be equivalent",
 
 ## Collect Matchers
 ### Multiset element with count matcher
-In a [`Multiset`](http://docs.guava-libraries.googlecode.com/git/javadoc/com/google/common/collect/Multiset.html) each element has a count. To assert that an element has a given count, the [`elementWithCount()`](http://ozimov.github.io/cirneco/it/ozimov/cirneco/hamcrest/iterable/IsMultisetElementWithCount.html#elementWithCount-E-int-) matcher is provided. A simple example is provided.
+In a [`Multiset`](http://docs.guava-libraries.googlecode.com/git/javadoc/com/google/common/collect/Multiset.html) each element has a count. To assert that an element has a given count, the [`elementWithCount()`](http://ozimov.github.io/cirneco/it/ozimov/cirneco/hamcrest/guava/iterable/IsMultisetElementWithCount.html#elementWithCount-E-int-) matcher is provided. A simple example is provided.
 
 ```java
 //Act
@@ -84,7 +84,7 @@ assertThat("Expected that element \"A\" in the multiset has count 10", multiset,
 ***
 ### Multimap element with collection size matcher
 In a [`Multimap`](http://docs.guava-libraries.googlecode.com/git/javadoc/com/google/common/collect/Multimap.html), each key maps a `Collection` of objects. To assert that the size of the collection of a map key is a given value, the matcher 
-[`keyWithSize()`](http://ozimov.github.io/cirneco/it/ozimov/cirneco/hamcrest/map/IsMultimapKeyWithCollectionSize.html#keyWithSize-K-int-) is introduced. An examples follows
+[`keyWithSize()`](http://ozimov.github.io/cirneco/it/ozimov/cirneco/hamcrest/guava/collect/IsMultimapKeyWithCollectionSize.html#keyWithSize-K-int-) is introduced. An examples follows
 
 ```java
 //Arrange
@@ -104,7 +104,7 @@ assertThat(String.format("Expected a collection size for key \"%s\" equals to 3"
 ***
 ### Multimap with keyset matcher
 To assert that a [`Multimap`](http://docs.guava-libraries.googlecode.com/git/javadoc/com/google/common/collect/Multimap.html) has a given keyset, the matcher 
-[`hasSameKeySet()`](http://ozimov.github.io/cirneco/it/ozimov/cirneco/hamcrest/map/IsMultimapWithKeySet.html#hasSameKeySet-java.util.Set-) can be used. It works with both another `Multimap` or with a [`Set`](https://docs.oracle.com/javase/7/docs/api/java/util/Set.html). E.g.
+[`hasSameKeySet()`](http://ozimov.github.io/cirneco/it/ozimov/cirneco/hamcrest/guava/collect/IsMultimapWithKeySet.html#hasSameKeySet-java.util.Set-) can be used. It works with both another `Multimap` or with a [`Set`](https://docs.oracle.com/javase/7/docs/api/java/util/Set.html). E.g.
 
 ```java
 //Arrange
@@ -121,7 +121,7 @@ assertThat("Expected a multimap with keyset [\"A\", \"B\", \"C"\]",
 
 ***
 ### Multimap with keyset with size matcher
-To deal with the size of the keyset of a [`Multimap`](http://docs.guava-libraries.googlecode.com/git/javadoc/com/google/common/collect/Multimap.html), the matchers [`emptyKeySet()`](http://ozimov.github.io/cirneco/it/ozimov/cirneco/hamcrest/map/IsMultimapWithKeySetSize.html#emptyKeySet--) and [`keySetWithSize()`](http://ozimov.github.io/cirneco/it/ozimov/cirneco/hamcrest/map/IsMultimapWithKeySetSize.html#keySetWithSize-int-) are provided. An example follows.
+To deal with the size of the keyset of a [`Multimap`](http://docs.guava-libraries.googlecode.com/git/javadoc/com/google/common/collect/Multimap.html), the matchers [`emptyKeySet()`](http://ozimov.github.io/cirneco/it/ozimov/cirneco/hamcrest/guava/collect/IsMultimapWithKeySetSize.html#emptyKeySet--) and [`keySetWithSize()`](http://ozimov.github.io/cirneco/it/ozimov/cirneco/hamcrest/guava/collect/IsMultimapWithKeySetSize.html#keySetWithSize-int-) are provided. An example follows.
 
 ```java
 //Act
