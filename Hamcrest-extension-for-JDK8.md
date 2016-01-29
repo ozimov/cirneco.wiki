@@ -25,3 +25,20 @@ Once that you have the jar available, in your unit test class you should import 
 import static it.ozimov.cirneco.assertions.hamcrest.java8.J8Matchers.*;
 ```
 As stated in the home page, you don't need to import the marchers designed for JDK7. They are naturally shipped with the extension for JDK8.
+
+## Matchers categories
+The library provides matchers divided into the following categories
+* [*Base*](https://github.com/ozimov/cirneco/wiki/Hamcrest-extension-for-JDK8#base-matchers) - Basic matchers for base classes.
+
+
+## Base Matchers
+### Optional matcher
+The JDK8 introduced thw `Optional` class, so you may want to use the [`emptyOptional()`](http://ozimov.github.io/cirneco/it/ozimov/cirneco/hamcrest/java8/base/IsEmptyOptional.html#IsEmptyOptional--) matcher. Every time that a method returns an [`java.util.Optional`](https://docs.oracle.com/javase/8/docs/api/java/util/Optional.html), it is convenient to check that the returned `Optional` is or is not empty as follows:
+
+```java
+//Act
+Optional optional = methodThatReturnsOptional();
+//Assert
+assertThat("Expected the returned optional not to be empty",
+  optional, not(is(emptyOptional()));
+```
