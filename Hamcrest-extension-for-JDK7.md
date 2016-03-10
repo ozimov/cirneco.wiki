@@ -366,32 +366,3 @@ An example follows.
 //Assert
 assertThat("firstname.lastname+advertising@example.com", email());
 ```
-
-
-
-### Json matcher
-The [`json()`](http://ozimov.github.io/cirneco/it/ozimov/cirneco/hamcrest/java7/web/IsJSON.html#json-java.lang.String-)
-matcher aims to assert that a given `String` object has a value that represents an RFC 4627 compliant JSON text.
-
-An example follows.
-```java
-//Assert
-assertThat("{\"key\": \"value\"}", json());
-```
-
-
-### Json Path matcher
-The [`hasJsonPath(String)`](http://ozimov.github.io/cirneco/it/ozimov/cirneco/hamcrest/java7/web/IsJSONWith.html#hasJsonPath-java.lang.String-)
-and [`hasJsonPath(String)`](http://ozimov.github.io/cirneco/it/ozimov/cirneco/hamcrest/java7/web/IsJSONWith.html#hasJsonPath-java.lang.String-com.jayway.jsonpath.Predicate...-)
-matchers aim to assert that a given `String` object represents a JSON (should be validated in advance) that matches the given
-path and some additional filters. The matchers are using the JayWay [JsonPath library](https://github.com/jayway/JsonPath). Please, refer
-to that library to get knowledge on how to construct a valid path and filters.
-
-An example follows.
-```java
-//Arrange
-String json = "{\"key\": \"value\"}";
-
-//Assert
-assertThat("{\"key\": \"value\"}", hasJsonPath("$.key", Criteria.where("key").is("value")));
-```
