@@ -9,15 +9,15 @@ To start using the Hamcrest extension for JDK8 you must import the following dep
 <dependency>
   <groupId>it.ozimov</groupId>
   <artifactId>java8-hamcrest-matchers</artifactId>
-  <version>0.4.1</version>
+  <version>0.5.0</version>
   <scope>test</scope>
 </dependency>
 ```
-If you don't use _Maven_, go [here](http://mvnrepository.com/artifact/it/ozimov/java8-hamcrest-matchers/0.4.1) to see how to import using another build automation tool (e.g. _Gradle_, _Grape_, etc.).
+If you don't use _Maven_, go [here](http://mvnrepository.com/artifact/it/ozimov/java8-hamcrest-matchers/0.5.0) to see how to import using another build automation tool (e.g. _Gradle_, _Grape_, etc.).
 
 If you prefer, you can directly import the _jar_ from here:
 
-[`http://search.maven.org/remotecontent?filepath=it/ozimov/java8-hamcrest-matchers/0.4.1/java8-hamcrest-matchers-0.4.1.jar`](http://search.maven.org/remotecontent?filepath=it/ozimov/java8-hamcrest-matchers/0.4.1/java8-hamcrest-matchers-0.4.1.jar)
+[`http://search.maven.org/remotecontent?filepath=it/ozimov/java8-hamcrest-matchers/0.5.0/java8-hamcrest-matchers-0.5.0.jar`](http://search.maven.org/remotecontent?filepath=it/ozimov/java8-hamcrest-matchers/0.5.0/java8-hamcrest-matchers-0.5.0.jar)
 
 Once that you have the jar available, in your unit test class you should import all the new matchers as follows:
 
