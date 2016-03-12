@@ -45,11 +45,11 @@ When using no "actual" object, but just an expression, it can be used the {@link
 ```java
 @Test
 public void testSomething(){
-        boolean expression = true;
+  boolean expression = true;
 
-        withReason("Expected the expression to be true")
+  withReason("Expected the expression to be true")
         .assertIs(expression);
-        }
+}
 ```
 
 
@@ -58,8 +58,8 @@ Another option is to check a boolean expression directly like follows
 ```java
 @Test
 public void testSomething(){
-        boolean expression = true;
+  boolean expression = true;
 
-        assertIs(expression);
-        }
+  assertIs(expression);
+}
 ```
