@@ -7,16 +7,16 @@ To start using the extension for JDK7, simply import the following dependency in
 <dependency>
   <groupId>it.ozimov</groupId>
   <artifactId>java7-hamcrest-matchers</artifactId>
-  <version>0.4.1</version>
+  <version>0.5.0</version>
   <scope>test</scope>
 </dependency>
 ```
 
-If you don't use _Maven_, go [here](http://mvnrepository.com/artifact/it/ozimov/java7-hamcrest-matchers/0.4.1) to see how to import using another build automation tool (e.g. _Gradle_, _Grape_, etc.).
+If you don't use _Maven_, go [here](http://mvnrepository.com/artifact/it/ozimov/java7-hamcrest-matchers/0.5.0) to see how to import using another build automation tool (e.g. _Gradle_, _Grape_, etc.).
 
 If you prefer, you can directly import the _jar_ from here:
 
-[`http://search.maven.org/remotecontent?filepath=it/ozimov/java7-hamcrest-matchers/0.4.1/java7-hamcrest-matchers-0.4.1.jar`](http://search.maven.org/remotecontent?filepath=it/ozimov/java7-hamcrest-matchers/0.4.1/java7-hamcrest-matchers-0.4.1.jar)
+[`http://search.maven.org/remotecontent?filepath=it/ozimov/java7-hamcrest-matchers/0.5.0/java7-hamcrest-matchers-0.5.0.jar`](http://search.maven.org/remotecontent?filepath=it/ozimov/java7-hamcrest-matchers/0.5.0/java7-hamcrest-matchers-0.5.0.jar)
 
 
 Once that you have the jar available, in your unit test class you should import all the new matchers as follows:
@@ -32,6 +32,7 @@ The library provides matchers divided into the following categories
 * [*Base*](https://github.com/ozimov/cirneco/wiki/Hamcrest-extension-for-JDK7#base-matchers) - Basic matchers for standard JDK7 classes.
 * [*Date*](https://github.com/ozimov/cirneco/wiki/Hamcrest-extension-for-JDK7#date-matchers) - Matchers for [`Date`](http://docs.oracle.com/javase/7/docs/api/java/sql/Date.html).
 * [*Collect*](https://github.com/ozimov/cirneco/wiki/Hamcrest-extension-for-JDK7#collect-matchers) - Matchers for [`Iterable`](https://docs.oracle.com/javase/7/docs/api/java/lang/Iterable.html) and for [`Map`](https://docs.oracle.com/javase/7/docs/api/java/util/Map.html).
+* [*File Type*](https://github.com/ozimov/cirneco/wiki/Hamcrest-extension-for-JDK7#file-type-matchers) - Matchers for different file types (e.g. _yaml_).
 * [*Number*](https://github.com/ozimov/cirneco/wiki/Hamcrest-extension-for-JDK7#number-matchers) - Matchers for [`Number`](http://docs.oracle.com/javase/7/docs/api/java/lang/Number.html) objects, i.e. integers and floating numbers.
 * [*Web*](https://github.com/ozimov/cirneco/wiki/Hamcrest-extension-for-JDK7#web-matchers) - Matchers for Web-oriented objects, i.e. _email_ and _json_.
 
@@ -328,6 +329,19 @@ assertThat("Expected actualMap to have the same keyset of comparisonMap",
 
 
 
+## File Type Matchers
+Group of matchers for asserting file types.
+
+### Yaml matcher
+The  [`yaml()`](http://ozimov.github.io/cirneco/it/ozimov/cirneco/hamcrest/java7/web/IsYaml.html#yaml--) matcher aims to assert that a given object of type `String`,  `File` or  `InputStream` has a valid YAML content. The matcher also works with a generic object, given the contract that the `toString()` method of the object returns a valid yaml content.
+
+```java
+//Act
+String yaml = "this.is:\n  yaml: value\n  another.yaml: another value";
+
+//Assert
+assertThat("Expected a valid YAML", yaml, yaml());
+```
 
 
 ## Number Matchers
@@ -353,6 +367,12 @@ You can be more specific with the matchers [`negativeInfinity()`](http://ozimov.
 ***
 ### Not a number matcher
 To assert that a [`Number`](https://docs.oracle.com/javase/7/docs/api/java/lang/Number.html) does not represent a numeric value you can use the [`notANumber()`](http://ozimov.github.io/cirneco/it/ozimov/cirneco/hamcrest/java7/number/IsNotANumber.html#notANumber--) matcher.
+
+## File Type Matchers
+Group of matchers for asserting file types.
+
+### Yaml matcher
+The  [`yaml()`](http://ozimov.github.io/cirneco/it/ozimov/cirneco/hamcrest/java7/web/IsEmail.html#email--) matcher aims to assert that a given object has a `toString()` method that returns a valid email address. The matcher uses the [Apache email validator](https://commons.apache.org/proper/commons-validator/apidocs/org/apache/commons/validator/routines/EmailValidator.html)Apache email validator. This validator doesn't cover all the possible email addresses. If you are not validating very strange email addresses (are you a spammer?!?) then you can safely use this matcher as long as you trust the Apache validator.
 
 
 ## Web Matchers
