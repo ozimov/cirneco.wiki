@@ -7,16 +7,16 @@ To start using the extension for JDK7, simply import the following dependency in
 <dependency>
   <groupId>it.ozimov</groupId>
   <artifactId>java7-hamcrest-matchers</artifactId>
-  <version>0.5.0</version>
+  <version>1.0.0</version>
   <scope>test</scope>
 </dependency>
 ```
 
-If you don't use _Maven_, go [here](http://mvnrepository.com/artifact/it/ozimov/java7-hamcrest-matchers/0.5.0) to see how to import using another build automation tool (e.g. _Gradle_, _Grape_, etc.).
+If you don't use _Maven_, go [here](http://mvnrepository.com/artifact/it/ozimov/java7-hamcrest-matchers/1.0.0) to see how to import using another build automation tool (e.g. _Gradle_, _Grape_, etc.).
 
 If you prefer, you can directly import the _jar_ from here:
 
-[`http://search.maven.org/remotecontent?filepath=it/ozimov/java7-hamcrest-matchers/0.5.0/java7-hamcrest-matchers-0.5.0.jar`](http://search.maven.org/remotecontent?filepath=it/ozimov/java7-hamcrest-matchers/0.5.0/java7-hamcrest-matchers-0.5.0.jar)
+[`http://search.maven.org/remotecontent?filepath=it/ozimov/java7-hamcrest-matchers/1.0.0/java7-hamcrest-matchers-1.0.0.jar`](http://search.maven.org/remotecontent?filepath=it/ozimov/java7-hamcrest-matchers/1.0.0/java7-hamcrest-matchers-1.0.0.jar)
 
 
 Once that you have the jar available, in your unit test class you should import all the new matchers as follows:
@@ -79,6 +79,23 @@ assertThat("Expected list to be the same instance of arrayList",
   list, sameInstance(arrayList));
 ```
 
+
+***
+### Similar CharSequence matcher
+Cirneco provides a matcher, [`isSimilar()`](http://ozimov.github.io/cirneco/it/ozimov/cirneco/hamcrest/java7/base/IsSimilar.html#isSimilar-java.lang.CharSequence-int-), that matches when two `CharSequence` are similar under a given distance.
+The distance is calculated using the _Levenshtein distance_ (https://en.wikipedia.org/wiki/Levenshtein_distance).
+
+Here follows an example.
+
+```java
+//Arrange
+final String actual = "TEST";
+final String given = "test";
+final int maxDistance = 4;
+
+//Assert
+assertThat(given, is(similar(actual, maxDistance));
+```
 
 
 ## Date Matchers
