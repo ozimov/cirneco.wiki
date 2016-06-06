@@ -1,7 +1,6 @@
 # Introducing the fluent assertions
 
-Since release _1.0.2_, in module `it.ozimov:java7-hamcrest-matchers` was added a class to 
-create fluent assertions. The class `[it.ozimov.cirneco.hamcrest.java7.AssertFluently](http://ozimov.github.io/cirneco/it/ozimov/cirneco/hamcrest/java7/AssertFluently.html)` is essentially
+Module `it.ozimov:java7-hamcrest-matchers` and `it.ozimov:java8-hamcrest-matchers` provide fluent assertions. The class `[it.ozimov.cirneco.hamcrest.java7.AssertFluently](http://ozimov.github.io/cirneco/it/ozimov/cirneco/hamcrest/java7/AssertFluently.html)` is essentially
 a builder that wraps the common calls to the methods `assertThat` and `assumeThat` from _JUnit_.
 
 ## Fluent assertions in action
