@@ -7,16 +7,16 @@ To start using the extension for Guava, simply import the following dependency i
 <dependency>
   <groupId>it.ozimov</groupId>
   <artifactId>guava-hamcrest-matchers</artifactId>
-  <version>1.0.1</version>
+  <version>1.2.0</version>
   <scope>test</scope>
 </dependency>
 ```
 
-If you don't use _Maven_, go [here](http://mvnrepository.com/artifact/it/ozimov/guava-hamcrest-matchers/1.0.1) to see how to import using another build automation tool (e.g. _Gradle_, _Grape_, etc.).
+If you don't use _Maven_, go [here](http://mvnrepository.com/artifact/it/ozimov/guava-hamcrest-matchers/1.2.0) to see how to import using another build automation tool (e.g. _Gradle_, _Grape_, etc.).
 
 If you prefer, you can directly import the _jar_ from here:
 
-[`http://search.maven.org/remotecontent?filepath=it/ozimov/guava-hamcrest-matchers/1.0.1/guava-hamcrest-matchers-1.0.1.jar`](http://search.maven.org/remotecontent?filepath=it/ozimov/guava-hamcrest-matchers/1.0.1/guava-hamcrest-matchers-1.0.1.jar)
+[`http://search.maven.org/remotecontent?filepath=it/ozimov/guava-hamcrest-matchers/1.2.0/guava-hamcrest-matchers-1.2.0.jar`](http://search.maven.org/remotecontent?filepath=it/ozimov/guava-hamcrest-matchers/1.2.0/guava-hamcrest-matchers-1.2.0.jar)
 
 
 Once that you have the jar available, in your unit test class you should import all the new matchers as follows:
