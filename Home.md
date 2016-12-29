@@ -7,4 +7,4 @@ Cirneco has an extension for [Hamcrest](https://github.com/hamcrest/JavaHamcrest
 See the page [Hamcrest Extension for JDK7](https://github.com/ozimov/cirneco/wiki/Hamcrest-extension-for-JDK7) and [Hamcrest Extension for JDK8](https://github.com/ozimov/cirneco/wiki/Hamcrest-extension-for-JDK8) for details on the how to use the extensions in your project. There are also [Google Guava matchers](https://github.com/ozimov/cirneco/wiki/Hamcrest-extension-for-Guava). 
 
 ## Mockito helpers
-WIKI UPCOMING
+Cirneco added an extension called [Mockito Helpers](https://github.com/ozimov/cirneco/wiki/Mockito-Helpers) that provides utility classes for testing with Mockito.
