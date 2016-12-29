@@ -19,9 +19,9 @@ public class UnitTest{
     public void testSomething(){
         String actual = "Test"
 
-        because("Actual object "\Test\" must not be equal to \"Something\"")
-                .given(actual)
-                .assertThatNot(is("Something"));
+        given(actual)
+                .because("Actual object "\Test\" must not be equal to \"Something\"")
+                .assertIsNot("Something");
     }
 
 }
