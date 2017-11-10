@@ -16,7 +16,7 @@ If you don't use _Maven_, go [here](http://mvnrepository.com/artifact/it/ozimov/
 
 If you prefer, you can directly import the _jar_ from here:
 
-[`http://search.maven.org/remotecontent?filepath=it/ozimov/guava-hamcrest-matchers/1.2.0/guava-hamcrest-matchers-1.2.0.jar`](http://search.maven.org/remotecontent?filepath=it/ozimov/guava-hamcrest-matchers/1.2.0/guava-hamcrest-matchers-1.2.0.jar)
+[`http://search.maven.org/remotecontent?filepath=it/ozimov/guava-hamcrest-matchers/1.2.0/guava-hamcrest-matchers-1.2.0.jar`](http://search.maven.org/remotecontent?filepath=it/ozimov/guava-hamcrest-matchers/1.2.0/guava-hamcrest-matchers-1.3.0.jar)
 
 
 Once that you have the jar available, in your unit test class you should import all the new matchers as follows:
